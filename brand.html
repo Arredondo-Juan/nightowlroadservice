@@ -9,29 +9,29 @@
   <link rel="stylesheet" href="css/styles.css">
   <style>
     .kit { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
-    .tile { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--ink); }
+    .tile { border: 1px solid var(--ground-4); border-radius: 14px; overflow: hidden; background: var(--ground-3); }
     .tile .art { height: 260px; display: grid; place-items: center; padding: 28px; }
     .tile .art img { max-height: 204px; max-width: 100%; width: auto; height: auto; }
     .tile .art.light { background: #fff; }
-    .tile .art.dark { background: var(--navy); }
+    .tile .art.dark { background: var(--ground); }
     .tile .meta { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .tile .meta strong { font-size: .95rem; }
-    .tile .meta span { color: var(--muted); font-size: .85rem; display: block; }
+    .tile .meta span { color: var(--ink-soft); font-size: .85rem; display: block; }
     .dl { display: flex; gap: 8px; }
-    .dl a { font-size: .8rem; font-weight: 700; text-decoration: none; border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; color: var(--moon); }
+    .dl a { font-size: .8rem; font-weight: 700; text-decoration: none; border: 1px solid var(--ground-4); padding: 4px 10px; border-radius: 999px; color: var(--ink); }
     .dl a:hover { border-color: var(--gold); color: var(--gold); }
     .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
-    .sw { border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; }
+    .sw { border-radius: 14px; border: 1px solid var(--ground-4); overflow: hidden; }
     .sw div { height: 90px; }
-    .sw p { margin: 0; padding: 10px 14px; font-size: .85rem; color: var(--muted); }
-    .sw p b { color: var(--moon); display: block; }
+    .sw p { margin: 0; padding: 10px 14px; font-size: .85rem; color: var(--ink-soft); }
+    .sw p b { color: var(--ink); display: block; }
     .merch { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-    .merch figure { margin: 0; background: #1a2338; border-radius: var(--radius); padding: 24px; border: 1px solid var(--line); }
-    .merch figcaption { color: var(--muted); font-size: .9rem; margin-top: 12px; text-align: center; }
+    .merch figure { margin: 0; background: #1a2338; border-radius: 14px; padding: 24px; border: 1px solid var(--ground-4); }
+    .merch figcaption { color: var(--ink-soft); font-size: .9rem; margin-top: 12px; text-align: center; }
     .mock { position: relative; }
     .mock svg { width: 100%; height: auto; }
     .mock img { position: absolute; }
-    .notes { color: var(--muted); max-width: 760px; }
+    .notes { color: var(--ink-soft); max-width: 760px; }
     .notes li { margin-bottom: .5em; }
   </style>
 </head>
@@ -47,7 +47,6 @@
     <section class="section">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow">Brand kit</p>
           <h2>Night Owl logos &amp; merch files</h2>
           <p>Download these for shirts, hats, stickers, business cards and the truck. <b>SVG</b> files are vector (all text converted to outlines), so they scale to any size. Send SVG to the print shop when you can. <b>PNG</b> files are 3000px with transparent backgrounds.</p>
         </header>
@@ -59,7 +58,6 @@
     <section class="section section-alt">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow">Merch ideas</p>
           <h2>Shirts &amp; hats</h2>
         </header>
         <div class="merch">
@@ -91,7 +89,6 @@
     <section class="section">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow">Colors &amp; type</p>
           <h2>The palette</h2>
         </header>
         <div class="swatches">

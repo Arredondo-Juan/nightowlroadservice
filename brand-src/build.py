@@ -15,56 +15,83 @@ NAVY = '#0b1220'
 INK = '#141c2e'
 GOLD = '#f6a821'
 MOON = '#e8ecf2'
-MOON2 = '#c9d0db'
+MOON2 = '#d3d9e3'
 
-def owl(fill=INK, face=MOON, accent=GOLD, line=None, edge=None):
-    """Owl in flight, drawn in a 200x200 box centered on x=100.
-    fill = body color, face = facial disc, accent = eyes/beak/talons,
-    line = feather separation lines, edge = outline around the silhouette (None = no outline)."""
+def feather(x, y, ang, L, w):
+    d = (f"M0 {-w*0.5:.1f} C{L*0.35:.1f} {-w:.1f} {L*0.75:.1f} {-w:.1f} {L-w*0.5:.1f} {-w*0.7:.1f} "
+         f"Q{L:.1f} {-w*0.55:.1f} {L+w*0.15:.1f} {-w*0.1:.1f} "
+         f"Q{L-w*0.1:.1f} {w*0.55:.1f} {L-w*0.9:.1f} {w*0.55:.1f} "
+         f"C{L*0.7:.1f} {w*0.8:.1f} {L*0.3:.1f} {w*0.8:.1f} 0 {w*0.5:.1f} Z")
+    return f'<path transform="translate({x:.1f} {y:.1f}) rotate({ang:.1f})" d="{d}"/>'
+
+def owl(fill=INK, face=MOON, accent=GOLD, line=None, edge=None, hi='#ffffff'):
     line = line or face
-    def feather(x, y, ang, L, w):
-        d = (f"M0 {-w*0.55:.1f} C{L*0.35:.1f} {-w:.1f} {L*0.8:.1f} {-w:.1f} {L-w*0.4:.1f} {-w*0.55:.1f} "
-             f"Q{L:.1f} {-w*0.2:.1f} {L+w*0.3:.1f} {w*0.35:.1f} Q{L-w*0.2:.1f} {w*0.7:.1f} {L-w*0.6:.1f} {w*0.6:.1f} C{L*0.8:.1f} {w:.1f} {L*0.35:.1f} {w:.1f} 0 {w*0.55:.1f} Z")
-        return f'<path transform="translate({x} {y}) rotate({ang})" d="{d}"/>'
-    # primaries (long), fanned from shoulder; drawn top -> bottom so lower ones overlap
-    prim = [(212, 82, 9), (202, 80, 9), (192, 76, 9), (182, 70, 9), (172, 62, 9), (162, 54, 9), (152, 44, 9)]
-    cov = [(205, 46, 11), (190, 44, 11), (175, 40, 11), (160, 34, 10)]
-    wing = ''.join(feather(84, 100, a, L, w) for a, L, w in prim)
-    wing += ''.join(feather(84, 100, a, L, w) for a, L, w in cov)
-    wing_g = f'<g fill="{fill}" stroke="{line}" stroke-width="2" stroke-linejoin="round">{wing}</g>'
-    mirror = 'transform="translate(200 0) scale(-1 1)"'
-    body = "M74 96 C70 120 76 140 88 152 L94 166 L100 158 L106 166 L112 152 C124 140 130 120 126 96 Z"
-    head = ("M70 92 C68 80 70 70 74 62 L66 40 L86 58 C95 55 105 55 114 58 L134 40 L126 62 "
-            "C130 70 132 80 130 92 C126 106 114 112 100 112 C86 112 74 106 70 92 Z")
+    # primaries: roots along the arm, fanning out
+    prim = []
+    n = 7
+    for i in range(n):
+        t = i/(n-1)
+        ang = 204 - t*58          # 204 (up-left) -> 146 (down-left)
+        L = 74 - t*36
+        rx = 74 - t*6; ry = 94 + t*16
+        prim.append(feather(rx, ry, ang, L, 8.5))
+    # coverts: a solid shoulder mass with a scalloped trailing edge
+    covert = ("M86 90 C74 80 58 70 36 64 C34 70 36 76 40 80 "
+              "C46 84 48 90 46 96 C52 96 56 100 56 106 C62 104 66 108 66 114 "
+              "C72 112 76 116 78 122 L86 118 Z")
+    cov_lines = "M44 80 C56 84 70 92 82 100 M52 98 C62 100 72 106 80 112"
+    wing = ''.join(prim)
+    mir = 'transform="translate(200 0) scale(-1 1)"'
+    body = "M74 98 C68 122 74 144 90 154 L100 160 L110 154 C126 144 132 122 126 98 Z"
+    tail = "M89 150 L84 172 L93 167 L100 175 L107 167 L116 172 L111 150 Z"
+    head = "M68 90 C66 72 78 60 100 60 C122 60 134 72 132 90 C130 106 116 114 100 114 C84 114 70 106 68 90 Z"
+    tuft = "M76 70 C72 60 66 52 58 44 C64 44 69 46 73 49 C72 44 70 39 67 34 C78 41 86 51 92 62 Z"
+    disc = "M100 77 C92 66 74 66 73 82 C72 97 88 107 100 110 C112 107 128 97 127 82 C126 66 108 66 100 77 Z"
+    sil = f'<path d="{body}"/><path d="{tail}"/><path d="{head}"/><path d="{tuft}"/><path d="{tuft}" {mir}/>'
+    wing_all = f'{wing}<path d="{covert}"/>'
     outline = ''
     if edge:
         outline = (f'<g fill="{edge}" stroke="{edge}" stroke-width="7" stroke-linejoin="round">'
-                   f'<g>{wing}</g><g {mirror}>{wing}</g><path d="{body}"/><path d="{head}"/></g>')
+                   f'<g>{wing_all}</g><g {mir}>{wing_all}</g>{sil}</g>')
+    wing_g = (f'<g fill="{fill}" stroke="{line}" stroke-width="1.8" stroke-linejoin="round">{wing}</g>'
+              f'<path d="{covert}" fill="{fill}" stroke="{line}" stroke-width="1.8" stroke-linejoin="round"/>')
+    # chest scallops
+    sc = ''
+    for row, (y, xs) in enumerate([(122, [86, 94, 102, 110]), (131, [90, 98, 106]), (140, [86, 94, 102, 110]), (149, [94, 102])]):
+        for x in xs:
+            sc += f'M{x-1} {y} a4.5 4.5 0 0 0 9 0 '
+    claws = ''
+    for cx, d in ((90, 1), (110, -1)):
+        for dx in (-4, 0, 4):
+            bx = cx + dx
+            claws += f'M{bx} 150 C{bx - d*1.5} 155 {bx - d*1} 159 {bx + d*2.5} 162 '
     return f'''
   <g class="owl">
     {outline}
     {wing_g}
-    <g {mirror}>{wing_g}</g>
+    <g {mir}>{wing_g}</g>
+    <path d="{tail}" fill="{fill}" stroke="{line}" stroke-width="1.8" stroke-linejoin="round"/>
     <path d="{body}" fill="{fill}"/>
+    <path d="{tuft}" fill="{fill}"/><path d="{tuft}" fill="{fill}" {mir}/>
     <path d="{head}" fill="{fill}"/>
-    <path d="M100 78 C94 70 78 68 76 80 C74 92 84 102 100 106 C116 102 126 92 124 80 C122 68 106 70 100 78 Z" fill="{face}"/>
-    <circle cx="88" cy="84" r="8.5" fill="{accent}"/>
-    <circle cx="112" cy="84" r="8.5" fill="{accent}"/>
-    <circle cx="88" cy="85" r="4.2" fill="{fill}"/>
-    <circle cx="112" cy="85" r="4.2" fill="{fill}"/>
-    <path d="M74 72 L100 84 L126 72 L126 78 L100 90 L74 78 Z" fill="{fill}"/>
-    <path d="M100 88 L95 95 L100 104 L105 95 Z" fill="{accent}"/>
-    <path d="M90 120 L95 124 L100 120 L105 124 L110 120 M86 130 L93 135 L100 130 L107 135 L114 130 M90 141 L95 145 L100 141 L105 145 L110 141"
-          fill="none" stroke="{line}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
-    <path d="M86 150 l-4 9 M90 151 l-1 10 M94 150 l2 9 M114 150 l4 9 M110 151 l1 10 M106 150 l-2 9"
-          stroke="{accent}" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="{disc}" fill="{face}"/>
+    <circle cx="88" cy="85" r="9" fill="{accent}"/>
+    <circle cx="112" cy="85" r="9" fill="{accent}"/>
+    <circle cx="88.5" cy="86" r="4.6" fill="{fill}"/>
+    <circle cx="111.5" cy="86" r="4.6" fill="{fill}"/>
+    <circle cx="86.6" cy="84.2" r="1.5" fill="{hi}"/>
+    <circle cx="109.6" cy="84.2" r="1.5" fill="{hi}"/>
+    <path d="M72 72 L100 85 L128 72 L128 78.5 L100 91.5 L72 78.5 Z" fill="{fill}"/>
+    <path d="M100 89 L95 96 L100 105 L105 96 Z" fill="{accent}"/>
+    <path d="{sc}" fill="none" stroke="{line}" stroke-width="1.9" stroke-linecap="round" opacity=".8"/>
+    <path d="{claws}" fill="none" stroke="{accent}" stroke-width="2.8" stroke-linecap="round"/>
   </g>'''
 
-def moon(cx, cy, r, fill=MOON, crater=MOON2, opacity=1):
-    k = r / 70
-    craters = [(-28, -22, 13), (20, -34, 8), (30, 8, 16), (-16, 26, 9), (-38, 10, 6), (6, 40, 6), (40, -12, 5)]
-    c = ''.join(f'<circle cx="{cx+dx*k:.1f}" cy="{cy+dy*k:.1f}" r="{rr*k:.1f}" fill="{crater}"/>' for dx, dy, rr in craters)
-    return f'<g opacity="{opacity}"><circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}"/>{c}</g>'
+def moon(cx, cy, r, fill=MOON, crater=MOON2):
+    k = r/70
+    cr = [(30, 8, 13), (40, -14, 5), (-44, -8, 6)]
+    c = ''.join(f'<circle cx="{cx+dx*k:.1f}" cy="{cy+dy*k:.1f}" r="{rr*k:.1f}" fill="{crater}"/>' for dx, dy, rr in cr)
+    return f'<g><circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}"/>{c}</g>'
 
 def svg(w, h, body, title):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">\n'
@@ -78,9 +105,13 @@ def write(name, content):
 # ---------- 1. Icon / mark: owl over the moon (square) ----------
 def mark(bg=True):
     b = f'<circle cx="100" cy="100" r="100" fill="{NAVY}"/>' if bg else ''
-    return b + moon(100, 96, 64) + owl(edge=MOON)
+    art = moon(100, 96, 64) + owl(edge=MOON)
+    if bg:  # keep wing tips inside the round icon
+        art = f'<g transform="translate(100 104) scale(.88) translate(-100 -104)">{art}</g>'
+    return b + art
 write('owl-mark.svg', svg(200, 200, mark(), 'Night Owl Roadside Assistance'))
 write('favicon.svg', svg(200, 200, mark(), 'Night Owl'))
+write('owl.svg', svg(200, 200, owl(edge=MOON), 'Night Owl'))
 write('owl-moon.svg', svg(200, 200, mark(bg=False), 'Night Owl Roadside Assistance'))
 
 # ---------- 2. Round badge (shirts, hats, stickers) ----------
@@ -127,11 +158,9 @@ write('logo-stacked-light-bg.svg', stacked(False))
 def one_color(color, name):
     # owl knocked out of a solid moon disc: owl drawn in bg-less style with transparent details
     W, H = 600, 640
-    m = '<mask id="m"><rect width="200" height="200" fill="#fff"/>' + owl(fill='#000', face='#fff', accent='#fff', line='#fff') + '</mask>'
-    o = owl(fill=color, face='#000', accent='#000', line='#000')
     # Owl body in color; cut-out details via mask so it prints as a single ink
     om = ('<mask id="o"><rect width="200" height="200" fill="#000"/>' +
-          owl(fill='#fff', face='#000', accent='#000', line='#000') + '</mask>')
+          owl(fill='#fff', face='#000', accent='#000', line='#000', hi='#000') + '</mask>')
     ring = f'<circle cx="100" cy="96" r="64" fill="none" stroke="{color}" stroke-width="4"/>'
     body = (f'<defs>{om}</defs><g transform="translate(120 0) scale(1.8)">{ring}'
             f'<rect width="200" height="200" fill="{color}" mask="url(#o)"/></g>')

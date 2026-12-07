@@ -41,14 +41,14 @@
         // Closing time: follow into a continuing window (e.g. 9 PM → midnight → 5 AM).
         var close = HOURS[i][2];
         if (close === 24) close = CLOSE_HOUR;
-        return { open: true, text: 'Open now · until ' + fmtHour(close) + ' Central' };
+        return { open: true, text: 'Open now, until ' + fmtHour(close) + ' Central', now: 'Open right now, until ' + fmtHour(close) + '.' };
       }
       var until = (s - weekMins + 7 * 1440) % (7 * 1440);
       if (best === null || until < best.until) best = { until: until, day: HOURS[i][0], hour: HOURS[i][1] };
     }
     var when = best.day === now.day && best.until < 1440 ? 'today'
       : best.until < 2 * 1440 && best.day === (now.day + 1) % 7 ? 'tomorrow' : DAYS[best.day];
-    return { open: false, text: 'Closed now · opens ' + when + ' at ' + fmtHour(best.hour) };
+    return { open: false, text: 'Closed now. Opens ' + when + ' at ' + fmtHour(best.hour) + '.', now: 'Closed now. Next shift starts ' + when + ' at ' + fmtHour(best.hour) + '.' };
   }
 
   function render() {
@@ -58,6 +58,8 @@
       el.classList.toggle('is-closed', !s.open);
       el.querySelector('[data-status-text]').textContent = s.text;
     });
+    var now = document.querySelector('[data-now]');
+    if (now) now.textContent = s.now;
     // Rows are "nights": before closing time, it's still the previous night's shift.
     var c = centralNow();
     var today = c.mins < CLOSE_HOUR * 60 ? (c.day + 6) % 7 : c.day;
@@ -71,6 +73,66 @@
     setInterval(render, 60 * 1000);
   } catch (e) {
     document.querySelectorAll('[data-status]').forEach(function (el) { el.hidden = true; });
+  }
+
+  // Price list: pointing at (or focusing) a row shows its drawing and price in the moon.
+  var pic = document.querySelector('[data-preview-pic]');
+  var price = document.querySelector('[data-preview-price]');
+  var items = document.querySelectorAll('.menu-item');
+  var swapTimer;
+  function show(item) {
+    if (!pic || item.classList.contains('is-active')) return;
+    items.forEach(function (i) { i.classList.toggle('is-active', i === item); });
+    pic.classList.add('is-swapping');
+    clearTimeout(swapTimer);
+    swapTimer = setTimeout(function () {
+      pic.querySelector('use').setAttribute('href', '#' + item.getAttribute('data-pic'));
+      price.textContent = item.getAttribute('data-price');
+      pic.classList.remove('is-swapping');
+    }, 140);
+  }
+  items.forEach(function (item) {
+    item.addEventListener('mouseenter', function () { show(item); });
+    item.addEventListener('focus', function () { show(item); });
+  });
+
+  // Questions: one card open at a time.
+  var cards = document.querySelectorAll('[data-faq] details');
+  cards.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) cards.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+
+  // Entrances: the parts of each section rise in, staggered, once.
+  var parts = document.querySelectorAll(
+    '.hero-copy > *, main h2, .section-lead, .menu-item, .pay, .preview, .now, .now-sub, .hours, ' +
+    '.towns li, .map, .how-intro p, .stages li, .faq details, .coupon, .footer-mark, .footer-row');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+    var groups = new Map();
+    parts.forEach(function (el) {
+      var sec = el.closest('section, footer');
+      var n = groups.get(sec) || 0;
+      groups.set(sec, n + 1);
+      el.setAttribute('data-reveal', '');
+      el.style.setProperty('--i', Math.min(n, 8));
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    parts.forEach(function (el) { io.observe(el); });
+  }
+
+  // Phone call bar: hidden while the hero's own call buttons are on screen.
+  var bar = document.querySelector('[data-callbar]');
+  var heroCta = document.querySelector('.hero-cta');
+  if (bar && heroCta && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      bar.classList.toggle('is-hidden', e[0].isIntersecting);
+    }).observe(heroCta);
   }
 
   var y = document.querySelector('[data-year]');
