@@ -2,14 +2,14 @@
 (function () {
   // Business hours, Central Time. Each entry: [dayOfWeek (0 = Sunday), startHour, endHour].
   // Hours that run past midnight are split into two entries.
-  //   Sun–Wed: 1 AM – 5 AM
-  //   Thu–Sat: 9 PM – 5 AM (the next morning)
+  //   Wed–Sat nights: 8 PM – 4 AM (the next morning). Closed Sun–Tue nights.
   var HOURS = [
-    [0, 1, 5], [1, 1, 5], [2, 1, 5], [3, 1, 5],
-    [4, 21, 24], [5, 0, 5],
-    [5, 21, 24], [6, 0, 5],
-    [6, 21, 24], [0, 0, 5]
+    [3, 20, 24], [4, 0, 4],
+    [4, 20, 24], [5, 0, 4],
+    [5, 20, 24], [6, 0, 4],
+    [6, 20, 24], [0, 0, 4]
   ];
+  var CLOSE_HOUR = 4; // when an overnight shift ends
   var TZ = 'America/Chicago';
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -40,7 +40,7 @@
       if (weekMins >= s && weekMins < e) {
         // Closing time: follow into a continuing window (e.g. 9 PM → midnight → 5 AM).
         var close = HOURS[i][2];
-        if (close === 24) close = 5;
+        if (close === 24) close = CLOSE_HOUR;
         return { open: true, text: 'Open now · until ' + fmtHour(close) + ' Central' };
       }
       var until = (s - weekMins + 7 * 1440) % (7 * 1440);
@@ -58,7 +58,9 @@
       el.classList.toggle('is-closed', !s.open);
       el.querySelector('[data-status-text]').textContent = s.text;
     });
-    var today = centralNow().day;
+    // Rows are "nights": before closing time, it's still the previous night's shift.
+    var c = centralNow();
+    var today = c.mins < CLOSE_HOUR * 60 ? (c.day + 6) % 7 : c.day;
     document.querySelectorAll('.hours tr').forEach(function (tr) {
       tr.classList.toggle('today', +tr.getAttribute('data-day') === today);
     });

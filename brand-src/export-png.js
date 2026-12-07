@@ -27,7 +27,7 @@ const brand = path.join(root, 'assets/brand');
   const font = 'data:font/ttf;base64,' + fs.readFileSync(path.join(root, 'assets/fonts/BebasNeue-Regular.ttf')).toString('base64');
   await p.setContent(`<style>@font-face{font-family:B;src:url(${font})}body{margin:0;width:1200px;height:630px;background:radial-gradient(circle at 78% 50%,#1b2640,#0b1220 60%);display:flex;align-items:center;gap:40px;padding:0 70px;box-sizing:border-box;font-family:B;color:#e8ecf2}
     h1{font-size:120px;line-height:.9;margin:0;font-weight:400}h2{color:#f6a821;font-size:46px;margin:6px 0 30px;font-weight:400;letter-spacing:.08em}p{font-size:58px;margin:0;color:#f6a821}</style>
-    <div style="flex:1"><h1>NIGHT OWL</h1><h2>ROADSIDE ASSISTANCE</h2><p style="color:#e8ecf2;font-size:38px;margin-bottom:10px">JUMP STARTS · LOCKOUTS · TIRES · FUEL</p><p>CALL 682-408-2739</p></div>
+    <div style="flex:1"><h1>NIGHT OWL</h1><h2>ROADSIDE ASSISTANCE</h2><p style="color:#e8ecf2;font-size:38px;margin-bottom:10px">JUMP STARTS · LOCKOUTS · TIRES · FUEL</p><p>CALL OR TEXT 682-408-2739</p></div>
     <img src="${b64('owl-moon.svg')}" style="width:430px">`);
   await p.waitForTimeout(300);
   await p.screenshot({ path: path.join(root, 'assets/og-image.png') });
