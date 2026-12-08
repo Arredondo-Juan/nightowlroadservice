@@ -76,6 +76,7 @@
   }
 
   // Price list: pointing at (or focusing) a row shows its drawing and price in the moon.
+  // Each row is also a link that starts a text for that job.
   var pic = document.querySelector('[data-preview-pic]');
   var price = document.querySelector('[data-preview-price]');
   var items = document.querySelectorAll('.menu-item');
@@ -93,7 +94,7 @@
   }
   items.forEach(function (item) {
     item.addEventListener('mouseenter', function () { show(item); });
-    item.addEventListener('focus', function () { show(item); });
+    item.addEventListener('focusin', function () { show(item); });
   });
 
   // Questions: one card open at a time.
