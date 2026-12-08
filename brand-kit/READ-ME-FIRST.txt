@@ -1,0 +1,57 @@
+NIGHT OWL ROADSIDE ASSISTANCE - BRAND KIT
+=========================================
+
+Everything you need to make shirts, hats, stickers, cards, flyers and posts.
+The owl is your own drawing, traced so it prints sharp at any size.
+
+WHICH FILE TYPE?
+  .svg  Vector file. Scales to any size without getting blurry.
+        Send this one to print shops, embroidery shops and sign/decal shops.
+  .png  Picture file, 3000 px wide, transparent background.
+        Use it for anything that won't take an SVG (online shirt makers, Canva, etc).
+  .pdf  Print-ready files (business cards and flyer).
+
+FOLDERS
+  logos/     The logo with the name.
+             - logo-stacked-*      owl on top, name below (shirt backs, flyers)
+             - logo-horizontal-*   owl left, name right (banners, truck, letterhead)
+             - badge               round badge (left chest, hats, stickers, truck door)
+             - logo-1color-white / gold / black   ONE ink color only. Cheapest to
+               screen print and the best choice for hat embroidery.
+             - "dark-bg" files go on dark shirts, "light-bg" files on white/gray shirts.
+
+  owl/       The owl by itself, no text.
+             - owl-traced          the full shaded owl
+             - owl-mark            owl on the gold moon in a navy circle (profile picture)
+             - owl-moon            owl on the gold moon, no background
+             - owl-head            just the head (tiny icons, stamps)
+             - owl-ink-dark        one-color owl for LIGHT shirts (print black)
+             - owl-ink-light       one-color owl for DARK shirts (print white or gold)
+             - owl-original-drawing.jpg   your original sketch
+
+  social/    Ready to post.
+             - profile-picture-1080       Facebook / Instagram / Google profile
+             - facebook-cover-1640x624    Facebook page cover
+             - post-*-1080                square posts for Facebook / Instagram
+             - story-1080x1920            Instagram / Facebook story
+             - link-preview-1200x630      the picture that shows when the site link is shared
+
+  print/     - business-card-front / back (.pdf and .png)
+               3.5 x 2 in card with 1/8 in bleed (the edge gets trimmed). Tell the
+               printer: "3.5 x 2 business card, files include bleed."
+             - flyer-letter (.pdf and .png)  8.5 x 11 in
+
+  mockups/   Pictures of how the shirts and hat will look.
+
+  fonts/     Bebas Neue, the font used in the logo. Free to use (license included).
+
+COLORS
+  Midnight navy    #0B1220
+  Headlight gold   #F6A821   (closest Pantone: PMS 1375 C)
+  Moonlight white  #E8ECF2
+
+TIPS FOR THE PRINT SHOP
+  - Hats: use a one-color logo (gold on black looks great). Ask them to "digitize" the SVG.
+  - Cheap screen printing: one-color files cost the least. The full shaded owl is
+    best for DTG / DTF printing (they print any number of colors).
+  - Don't stretch, recolor or add outlines/shadows to the logo. Leave space around it.

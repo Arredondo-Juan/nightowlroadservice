@@ -50,6 +50,7 @@
         <header class="section-head">
           <h2>Night Owl logos &amp; merch files</h2>
           <p>Download these for shirts, hats, stickers, business cards and the truck. <b>SVG</b> files are vector (all text converted to outlines), so they scale to any size. Send SVG to the print shop when you can. <b>PNG</b> files are 3000px with transparent backgrounds.</p>
+          <p style="margin-top:20px"><a class="btn btn-gold" href="assets/night-owl-brand-kit.zip" download>Download everything (zip, 24 MB)</a></p>
         </header>
 
         <div class="kit" id="kit"></div>
@@ -65,21 +66,21 @@
           <figure>
             <div class="mock">
               <svg viewBox="0 0 400 420" aria-hidden="true"><path d="M130 20 C150 40 250 40 270 20 L360 60 L395 150 L330 175 L320 145 L320 410 L80 410 L80 145 L70 175 L5 150 L40 60 Z" fill="#0d0f14" stroke="#2a3040" stroke-width="2"/><path d="M150 26 C170 50 230 50 250 26" fill="none" stroke="#2a3040" stroke-width="3"/></svg>
-              <img src="assets/brand/preview/logo-stacked-dark-bg.webp" alt="" style="left:31%;top:24%;width:38%">
+              <img src="assets/brand-preview/logo-stacked-dark-bg.webp" alt="" style="left:31%;top:24%;width:38%">
             </div>
             <figcaption>Black tee, front: full-color stacked logo</figcaption>
           </figure>
           <figure>
             <div class="mock">
               <svg viewBox="0 0 400 420" aria-hidden="true"><path d="M130 20 C150 40 250 40 270 20 L360 60 L395 150 L330 175 L320 145 L320 410 L80 410 L80 145 L70 175 L5 150 L40 60 Z" fill="#0d0f14" stroke="#2a3040" stroke-width="2"/><path d="M150 26 C170 50 230 50 250 26" fill="none" stroke="#2a3040" stroke-width="3"/></svg>
-              <img src="assets/brand/preview/badge.webp" alt="" style="left:57%;top:24%;width:15%">
+              <img src="assets/brand-preview/badge.webp" alt="" style="left:57%;top:24%;width:15%">
             </div>
             <figcaption>Black tee, front: small left-chest badge (put the big logo on the back)</figcaption>
           </figure>
           <figure>
             <div class="mock">
               <svg viewBox="0 0 400 300" aria-hidden="true"><path d="M60 210 C60 90 120 40 200 40 C280 40 340 90 340 210 Z" fill="#0d0f14" stroke="#2a3040" stroke-width="2"/><path d="M200 40 L200 210 M120 70 C140 120 140 170 140 210 M280 70 C260 120 260 170 260 210" stroke="#1f2533" stroke-width="2" fill="none"/><circle cx="200" cy="42" r="7" fill="#1f2533"/><path d="M40 210 C120 196 280 196 360 210 C380 250 300 280 200 278 C100 280 20 250 40 210 Z" fill="#11141b" stroke="#2a3040" stroke-width="2"/></svg>
-              <img src="assets/brand/preview/logo-1color-gold.webp" alt="" style="left:36%;top:22%;width:28%">
+              <img src="assets/brand-preview/logo-1color-gold.webp" alt="" style="left:36%;top:22%;width:28%">
             </div>
             <figcaption>Hat: one-color gold logo, which is easiest to embroider</figcaption>
           </figure>
@@ -88,6 +89,16 @@
     </section>
 
     <section class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <h2>Social posts &amp; print</h2>
+          <p>Ready to post or send to the printer. Tap one to open the full-size file.</p>
+        </header>
+        <div class="kit" id="extras"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
       <div class="wrap">
         <header class="section-head">
           <h2>The palette</h2>
@@ -128,9 +139,28 @@
       ['owl-ink-light', 'Owl only, light ink', 'One-color owl for dark items (no text). Shown in black here; print it white or gold', 'light']
     ];
     document.getElementById('kit').innerHTML = files.map(function (f) {
-      return '<div class="tile"><div class="art ' + f[3] + '"><img src="assets/brand/preview/' + f[0] + '.webp" alt="' + f[1] + '" loading="lazy"></div>' +
+      var d = f[0].indexOf('owl') === 0 ? 'owl/' : 'logos/';
+      return '<div class="tile"><div class="art ' + f[3] + '"><img src="assets/brand-preview/' + f[0] + '.webp" alt="' + f[1] + '" loading="lazy"></div>' +
         '<div class="meta"><div><strong>' + f[1] + '</strong><span>' + f[2] + '</span></div>' +
-        '<div class="dl"><a href="assets/brand/' + f[0] + '.svg" download>SVG</a><a href="assets/brand/png/' + f[0] + '.png" download>PNG</a></div></div></div>';
+        '<div class="dl"><a href="brand-kit/' + d + f[0] + '.svg" download>SVG</a><a href="brand-kit/' + d + f[0] + '.png" download>PNG</a></div></div></div>';
+    }).join('');
+    var extras = [
+      ['social/facebook-cover-1640x624.png', 'Facebook cover'],
+      ['social/profile-picture-1080.png', 'Profile picture'],
+      ['social/post-stuck-after-dark-1080.png', 'Post: Stuck after dark?'],
+      ['social/post-prices-1080.png', 'Post: flat prices'],
+      ['social/post-hours-area-1080.png', 'Post: hours and area'],
+      ['social/story-1080x1920.png', 'Story (vertical)'],
+      ['print/business-card-front.png', 'Business card, front', 'print/business-card-front.pdf'],
+      ['print/business-card-back.png', 'Business card, back', 'print/business-card-back.pdf'],
+      ['print/flyer-letter.png', 'Flyer (8.5 x 11 in)', 'print/flyer-letter.pdf'],
+      ['mockups/merch-mockups.png', 'Merch mockups'],
+      ['mockups/merch-light-shirts.png', 'Shirt color options']
+    ];
+    document.getElementById('extras').innerHTML = extras.map(function (f) {
+      return '<div class="tile"><a class="art dark" href="brand-kit/' + f[0] + '"><img src="brand-kit/' + f[0] + '" alt="' + f[1] + '" loading="lazy"></a>' +
+        '<div class="meta"><div><strong>' + f[1] + '</strong></div><div class="dl">' +
+        (f[2] ? '<a href="brand-kit/' + f[2] + '" download>PDF</a>' : '') + '<a href="brand-kit/' + f[0] + '" download>PNG</a></div></div></div>';
     }).join('');
   </script>
 </body>

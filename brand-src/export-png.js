@@ -1,6 +1,6 @@
 // Renders the raster files from the SVG logos:
-//   assets/brand/png/*.png     3000px print PNGs (transparent)
-//   assets/brand/preview/*.webp  small previews for the brand kit page
+//   brand-kit/logos/*.png, brand-kit/owl/*.png   3000px print PNGs (transparent), next to each SVG
+//   assets/brand-preview/*.webp                   small previews for the brand kit page
 //   assets/web/*               light images the website loads
 //   assets/og-image.png, assets/apple-touch-icon.png
 // Run from the repo root after build.py (needs Playwright and Pillow):  node brand-src/export-png.js
@@ -8,7 +8,9 @@ const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '..');
-const brand = path.join(root, 'assets/brand');
+const kit = path.join(root, 'brand-kit');
+const preview = path.join(root, 'assets/brand-preview');
+const owlDir = path.join(kit, 'owl'), logoDir = path.join(kit, 'logos');
 const web = path.join(root, 'assets/web');
 const tmp = path.join(__dirname, '.trace-tmp');
 
@@ -37,28 +39,29 @@ im.save(d, quality=86, method=6) if d.endswith('.webp') else im.save(d, optimize
 
 (async () => {
   const b = await chromium.launch();
-  for (const d of [path.join(brand, 'png'), path.join(brand, 'preview'), web, tmp]) fs.mkdirSync(d, { recursive: true });
+  for (const d of [preview, web, tmp]) fs.mkdirSync(d, { recursive: true });
 
-  const logos = fs.readdirSync(brand).filter(f => f.endsWith('.svg'));
-  for (const f of logos) {
-    const png = path.join(brand, 'png', f.replace('.svg', '.png'));
-    await render(b, path.join(brand, f), png, 3000);
-    convert(png, path.join(brand, 'preview', f.replace('.svg', '.webp')), 720);
+  for (const dir of [logoDir, owlDir]) {
+    for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.svg'))) {
+      const png = path.join(dir, f.replace('.svg', '.png'));
+      await render(b, path.join(dir, f), png, 3000);
+      convert(png, path.join(preview, f.replace('.svg', '.webp')), 720);
+    }
   }
 
   // Website images
   const big = path.join(tmp, 'owl-2400.png');
-  await render(b, path.join(brand, 'owl-traced.svg'), big, 2400);
+  await render(b, path.join(owlDir, 'owl-traced.svg'), big, 2400);
   convert(big, path.join(web, 'owl.webp'), 1400);
   convert(big, path.join(web, 'owl-small.webp'), 640);
   const hz = path.join(tmp, 'hz.png');
-  await render(b, path.join(brand, 'logo-horizontal-dark-bg.svg'), hz, 1200);
+  await render(b, path.join(logoDir, 'logo-horizontal-dark-bg.svg'), hz, 1200);
   convert(hz, path.join(web, 'logo-header.webp'), 400);
   const head = path.join(tmp, 'head.png');
-  await render(b, path.join(brand, 'owl-head.svg'), head, 512);
+  await render(b, path.join(owlDir, 'owl-head.svg'), head, 512);
   convert(head, path.join(web, 'favicon-32.png'), 32);
   convert(head, path.join(web, 'favicon-192.png'), 192);
-  await render(b, path.join(brand, 'owl-head.svg'), path.join(root, 'assets/apple-touch-icon.png'), 180, '#0b1220');
+  await render(b, path.join(owlDir, 'owl-head.svg'), path.join(root, 'assets/apple-touch-icon.png'), 180, '#0b1220');
 
   // Social preview (1200x630)
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } });

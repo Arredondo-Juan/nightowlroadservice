@@ -1,4 +1,4 @@
-"""Generates the Night Owl logo files into ../assets/brand/ from the traced owl artwork.
+"""Generates the Night Owl logo files into ../brand-kit/logos/ and ../brand-kit/owl/ from the traced owl artwork.
 Run after brand-src/trace_owl.py:  pip install fonttools && python3 brand-src/build.py
 """
 import os, sys
@@ -7,8 +7,9 @@ sys.path.insert(0, HERE)
 from textpath import Font
 
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, 'assets', 'brand')
-os.makedirs(OUT, exist_ok=True)
+OWL_DIR = os.path.join(ROOT, 'brand-kit', 'owl')
+LOGO_DIR = os.path.join(ROOT, 'brand-kit', 'logos')
+os.makedirs(LOGO_DIR, exist_ok=True)
 F = Font(os.path.join(ROOT, 'assets', 'fonts', 'BebasNeue-Regular.ttf'))
 
 NAVY = '#0b1220'
@@ -20,7 +21,7 @@ MOON2 = '#d3d9e3'
 import re
 
 def load(name):
-    s = open(os.path.join(OUT, name)).read()
+    s = open(os.path.join(OWL_DIR, name)).read()
     vb = re.search(r'viewBox="0 0 (\d+) (\d+)"', s)
     inner = s[s.index('>', s.index('<svg')) + 1:s.rindex('</svg>')]
     inner = re.sub(r'<title>.*?</title>', '', inner)
@@ -47,7 +48,7 @@ def svg(w, h, body, title):
             f'  <title>{title}</title>\n{body}\n</svg>\n')
 
 def write(name, content):
-    with open(os.path.join(OUT, name), 'w') as f:
+    with open(os.path.join(OWL_DIR if name.startswith('owl') else LOGO_DIR, name), 'w') as f:
         f.write(content)
     print('wrote', name, len(content) // 1024, 'KB')
 

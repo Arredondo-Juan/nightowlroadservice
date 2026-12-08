@@ -1,6 +1,6 @@
 """Traces the original owl artwork (brand-src/owl-original.jpg) into vector files.
 
-Writes to assets/brand/:
+Writes to brand-kit/owl/:
   owl-traced.svg        full artwork, 6 grey tones, transparent background
   owl-ink-dark.svg      one-colour separation: the dark ink (line art + shadows), for light garments
   owl-ink-light.svg     one-colour separation: the light ink (highlights), for dark garments
@@ -14,7 +14,7 @@ from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, 'assets', 'brand')
+OUT = os.path.join(ROOT, 'brand-kit', 'owl')
 TMP = os.path.join(HERE, '.trace-tmp')
 os.makedirs(TMP, exist_ok=True)
 SCALE = 3

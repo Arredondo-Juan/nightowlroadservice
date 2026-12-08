@@ -4,7 +4,7 @@ A static site (plain HTML, CSS and JS, with no build step) for Night Owl Roadsid
 
 - `index.html`: the main site: services and prices, hours with a live "Open now" badge (Central Time), how it works, and a tap-to-call button on phones
 - `brand.html`: the brand kit: every logo as an SVG and PNG download, shirt and hat mockups, colors and print tips. It isn't linked from the site; go to `/brand.html` to open it.
-- `assets/brand/`: logo files (SVG text is converted to outlines, so the files are print-ready)
+- `brand-kit/`: everything for merch and marketing, grouped by use (logos, owl, social, print, mockups, fonts) with a READ-ME-FIRST.txt. Zipped as `assets/night-owl-brand-kit.zip`, which the brand kit page links to.
 - `brand-src/`: scripts that regenerate the logos
 
 ## Editing common things
@@ -37,8 +37,9 @@ A static site (plain HTML, CSS and JS, with no build step) for Night Owl Roadsid
 ```bash
 pip install fonttools vtracer pillow numpy
 python3 brand-src/trace_owl.py    # traces brand-src/owl-original.jpg into the owl SVGs
-python3 brand-src/build.py        # writes the logo SVGs to assets/brand/
+python3 brand-src/build.py        # writes the logo SVGs to brand-kit/
 node brand-src/export-png.js      # writes the PNGs, website images, og-image.png and icons (needs Playwright)
+node brand-src/make-kit.js        # social posts, print files, mockups, and the zip
 ```
 
 The owl is the cousin's own original drawing (`brand-src/owl-original.jpg`), traced to vector. If he redraws it, replace that file and rerun the three steps.
