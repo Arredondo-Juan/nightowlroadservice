@@ -30,14 +30,17 @@ A static site (plain HTML, CSS and JS, with no build step) for Night Owl Roadsid
    - `A` records for `@` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`
    - a `CNAME` record for `www` pointing to `arredondo-juan.github.io`
 4. Once DNS has spread, which can take up to a day, tick **Enforce HTTPS** in **Settings → Pages**.
-5. In `index.html`, change the `og:image` URL to the new domain.
+5. In `index.html`, change the `og:image` URL and the JSON-LD `image` URL to the new domain.
 
 ## Regenerating logos
 
 ```bash
-pip install fonttools
-python3 brand-src/build.py        # writes the SVGs to assets/brand/
-node brand-src/export-png.js      # writes the PNGs, og-image.png and apple-touch-icon.png (needs Playwright)
+pip install fonttools vtracer pillow numpy
+python3 brand-src/trace_owl.py    # traces brand-src/owl-original.jpg into the owl SVGs
+python3 brand-src/build.py        # writes the logo SVGs to assets/brand/
+node brand-src/export-png.js      # writes the PNGs, website images, og-image.png and icons (needs Playwright)
 ```
+
+The owl is the cousin's own original drawing (`brand-src/owl-original.jpg`), traced to vector. If he redraws it, replace that file and rerun the three steps.
 
 The font is Bebas Neue (SIL Open Font License), self-hosted in `assets/fonts/`.

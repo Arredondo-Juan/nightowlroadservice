@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Brand Kit | Night Owl Roadside Assistance</title>
-  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/web/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/web/favicon-192.png" sizes="192x192" type="image/png">
   <link rel="stylesheet" href="css/styles.css">
   <style>
     .kit { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
@@ -38,7 +39,7 @@
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="./" class="brand"><img src="assets/brand/logo-horizontal-dark-bg.svg" alt="Night Owl Roadside Assistance" width="190" height="60"></a>
+      <a href="./" class="brand"><img src="assets/web/logo-header.webp" alt="Night Owl Roadside Assistance" width="400" height="108"></a>
       <a class="btn btn-ghost btn-sm" href="./" style="margin-left:auto">← Back to site</a>
     </div>
   </header>
@@ -64,21 +65,21 @@
           <figure>
             <div class="mock">
               <svg viewBox="0 0 400 420" aria-hidden="true"><path d="M130 20 C150 40 250 40 270 20 L360 60 L395 150 L330 175 L320 145 L320 410 L80 410 L80 145 L70 175 L5 150 L40 60 Z" fill="#0d0f14" stroke="#2a3040" stroke-width="2"/><path d="M150 26 C170 50 230 50 250 26" fill="none" stroke="#2a3040" stroke-width="3"/></svg>
-              <img src="assets/brand/logo-stacked-dark-bg.svg" alt="" style="left:31%;top:24%;width:38%">
+              <img src="assets/brand/preview/logo-stacked-dark-bg.webp" alt="" style="left:31%;top:24%;width:38%">
             </div>
             <figcaption>Black tee, front: full-color stacked logo</figcaption>
           </figure>
           <figure>
             <div class="mock">
               <svg viewBox="0 0 400 420" aria-hidden="true"><path d="M130 20 C150 40 250 40 270 20 L360 60 L395 150 L330 175 L320 145 L320 410 L80 410 L80 145 L70 175 L5 150 L40 60 Z" fill="#0d0f14" stroke="#2a3040" stroke-width="2"/><path d="M150 26 C170 50 230 50 250 26" fill="none" stroke="#2a3040" stroke-width="3"/></svg>
-              <img src="assets/brand/badge.svg" alt="" style="left:57%;top:24%;width:15%">
+              <img src="assets/brand/preview/badge.webp" alt="" style="left:57%;top:24%;width:15%">
             </div>
             <figcaption>Black tee, front: small left-chest badge (put the big logo on the back)</figcaption>
           </figure>
           <figure>
             <div class="mock">
               <svg viewBox="0 0 400 300" aria-hidden="true"><path d="M60 210 C60 90 120 40 200 40 C280 40 340 90 340 210 Z" fill="#0d0f14" stroke="#2a3040" stroke-width="2"/><path d="M200 40 L200 210 M120 70 C140 120 140 170 140 210 M280 70 C260 120 260 170 260 210" stroke="#1f2533" stroke-width="2" fill="none"/><circle cx="200" cy="42" r="7" fill="#1f2533"/><path d="M40 210 C120 196 280 196 360 210 C380 250 300 280 200 278 C100 280 20 250 40 210 Z" fill="#11141b" stroke="#2a3040" stroke-width="2"/></svg>
-              <img src="assets/brand/logo-1color-gold.svg" alt="" style="left:36%;top:22%;width:28%">
+              <img src="assets/brand/preview/logo-1color-gold.webp" alt="" style="left:36%;top:22%;width:28%">
             </div>
             <figcaption>Hat: one-color gold logo, which is easiest to embroider</figcaption>
           </figure>
@@ -112,7 +113,9 @@
 
   <script>
     var files = [
+      ['owl-traced', 'The owl artwork', 'The full traced owl on its own, transparent background', 'dark'],
       ['owl-mark', 'Icon / profile picture', 'Social media avatars, app icon', 'dark'],
+      ['owl-head', 'Small icon (head)', 'Favicon, tiny avatars, stamps', 'dark'],
       ['badge', 'Round badge', 'Shirt chest, hats, stickers, truck door', 'dark'],
       ['logo-stacked-dark-bg', 'Stacked logo (dark background)', 'Shirt fronts & backs, flyers', 'dark'],
       ['logo-stacked-light-bg', 'Stacked logo (light background)', 'White or gray shirts, paperwork', 'light'],
@@ -120,10 +123,12 @@
       ['logo-horizontal-light-bg', 'Horizontal logo (light background)', 'Invoices, receipts, letterhead', 'light'],
       ['logo-1color-white', 'One color: white', 'Screen print or embroidery on dark items', 'dark'],
       ['logo-1color-gold', 'One color: gold', 'Hats, embroidery, vinyl decals', 'dark'],
-      ['logo-1color-black', 'One color: black', 'Light shirts, stamps, faxes', 'light']
+      ['logo-1color-black', 'One color: black', 'Light shirts, stamps, faxes', 'light'],
+      ['owl-ink-dark', 'Owl only, dark ink', 'One-color owl for light items (no text)', 'light'],
+      ['owl-ink-light', 'Owl only, light ink', 'One-color owl for dark items (no text). Shown in black here; print it white or gold', 'light']
     ];
     document.getElementById('kit').innerHTML = files.map(function (f) {
-      return '<div class="tile"><div class="art ' + f[3] + '"><img src="assets/brand/' + f[0] + '.svg" alt="' + f[1] + '"></div>' +
+      return '<div class="tile"><div class="art ' + f[3] + '"><img src="assets/brand/preview/' + f[0] + '.webp" alt="' + f[1] + '" loading="lazy"></div>' +
         '<div class="meta"><div><strong>' + f[1] + '</strong><span>' + f[2] + '</span></div>' +
         '<div class="dl"><a href="assets/brand/' + f[0] + '.svg" download>SVG</a><a href="assets/brand/png/' + f[0] + '.png" download>PNG</a></div></div></div>';
     }).join('');
