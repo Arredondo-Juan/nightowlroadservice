@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Invoices">
+  <title>Invoices | Night Owl</title>
+  <link rel="icon" href="assets/web/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body { padding-bottom: 120px; }
+    .app { max-width: 640px; margin: 0 auto; padding: 20px var(--margin) 40px; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .top img { width: 170px; height: auto; }
+    h1 { font-family: var(--display); font-weight: 400; font-size: 44px; line-height: 1; margin: 28px 0 4px; }
+    .muted { color: var(--ink-soft); font-size: var(--t-s); }
+    fieldset { border: 0; padding: 0; margin: 28px 0 0; }
+    legend { font-family: var(--display); font-size: 26px; color: var(--gold); padding: 0; margin-bottom: 10px; }
+    label { display: block; font-size: var(--t-s); color: var(--ink-soft); margin: 12px 0 4px; }
+    input, select, textarea {
+      width: 100%; font: inherit; font-size: 17px; color: var(--ink); background: var(--ground-3);
+      border: 2px solid var(--ground-4); border-radius: 12px; padding: 12px 14px; min-height: 50px;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); background: var(--ground-3);
+      border: 2px solid var(--ground-4); border-radius: 999px; padding: 10px 14px; cursor: pointer;
+    }
+    .chip b { color: var(--gold); font-weight: 700; }
+    .chip:active { border-color: var(--gold); }
+    .lines { margin-top: 14px; display: grid; gap: 8px; }
+    .line { display: grid; grid-template-columns: 1fr 104px 44px; gap: 8px; align-items: center; }
+    .line .amt { text-align: right; }
+    .x { width: 44px; height: 50px; border-radius: 12px; border: 2px solid var(--ground-4); background: none; color: var(--ink-soft); font-size: 22px; cursor: pointer; }
+    .total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--ground-4); }
+    .total span { font-family: var(--display); font-size: 30px; }
+    .total strong { font-family: var(--display); font-weight: 400; font-size: 44px; color: var(--gold); }
+    .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; position: relative; }
+    .seg input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; min-height: 0; padding: 0; opacity: 0; pointer-events: none; }
+    .seg label {
+      margin: 0; text-align: center; padding: 13px 6px; border-radius: 12px; border: 2px solid var(--ground-4);
+      background: var(--ground-3); color: var(--ink); font-weight: 700; font-size: 16px; cursor: pointer;
+    }
+    .seg input:checked + label { border-color: var(--gold); background: var(--gold); color: var(--ground); }
+    .seg input:focus-visible + label { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .actions {
+      position: fixed; left: 0; right: 0; bottom: 0; padding: 12px var(--margin) calc(12px + env(safe-area-inset-bottom));
+      background: var(--ground); border-top: 2px solid var(--ground-3); display: flex; gap: 10px; justify-content: center;
+    }
+    .actions .btn { flex: 1 1 0; min-width: 0; max-width: 300px; justify-content: center; padding-inline: 12px; }
+    .actions { box-sizing: border-box; }
+    .preview-img { width: 100%; border-radius: 12px; margin-top: 14px; display: none; }
+    .history { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+    .history button {
+      width: 100%; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; text-align: left;
+      font: inherit; color: var(--ink); background: var(--ground-3); border: 2px solid var(--ground-4); border-radius: 12px; padding: 12px 14px; cursor: pointer;
+    }
+    .history .no { font-family: var(--display); font-size: 22px; color: var(--gold); }
+    .history .who { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .history .who small { display: block; color: var(--ink-soft); }
+    .history .amt { font-weight: 700; text-align: right; }
+    .history .amt small { display: block; font-weight: 400; font-size: 13px; color: var(--ink-soft); }
+    .history .unpaid { color: var(--gold-2); }
+    .toast { position: fixed; left: 50%; top: 16px; translate: -50% 0; background: var(--gold); color: var(--ground); font-weight: 700; padding: 10px 18px; border-radius: 999px; display: none; z-index: 5; }
+    details.help { margin-top: 36px; color: var(--ink-soft); font-size: var(--t-s); }
+    details.help summary { cursor: pointer; color: var(--ink); font-weight: 700; }
+    details.help li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast" role="status"></div>
+  <main class="app">
+    <div class="top">
+      <img src="assets/web/logo-header.webp" alt="Night Owl Roadside Assistance" width="400" height="108">
+      <button class="btn btn-ghost btn-sm" type="button" id="newBtn">New</button>
+    </div>
+    <h1 id="heading">Invoice #1001</h1>
+    <p class="muted">Fill it in, then tap <b>Send</b> to text it as a picture. Marked paid, it works as the receipt.</p>
+
+    <form id="form" autocomplete="off">
+      <fieldset>
+        <legend>Job</legend>
+        <div class="row2">
+          <div><label for="no">Invoice #</label><input id="no" inputmode="numeric" pattern="[0-9]*"></div>
+          <div><label for="date">Date</label><input id="date" type="date"></div>
+        </div>
+        <label for="name">Customer name</label><input id="name" autocapitalize="words">
+        <div class="row2">
+          <div><label for="phone">Phone</label><input id="phone" type="tel" inputmode="tel"></div>
+          <div><label for="vehicle">Vehicle</label><input id="vehicle" placeholder="2015 Honda Civic" autocapitalize="words"></div>
+        </div>
+        <label for="where">Location</label><input id="where" placeholder="I-35 near Bear Creek">
+      </fieldset>
+
+      <fieldset>
+        <legend>Charges</legend>
+        <div class="chips" id="chips"></div>
+        <div class="lines" id="lines"></div>
+        <div class="total"><span>Total</span><strong id="total">$0.00</strong></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Payment</legend>
+        <div class="seg">
+          <input type="radio" name="paid" id="p-zelle" value="Zelle"><label for="p-zelle">Paid · Zelle</label>
+          <input type="radio" name="paid" id="p-cash" value="Cash"><label for="p-cash">Paid · Cash</label>
+          <input type="radio" name="paid" id="p-no" value="" checked><label for="p-no">Not paid</label>
+        </div>
+        <label for="note">Note (optional)</label><textarea id="note" rows="2" placeholder="Customer approved 2 lug nuts at $10 each"></textarea>
+      </fieldset>
+    </form>
+
+    <img class="preview-img" id="previewImg" alt="Invoice preview">
+
+    <fieldset>
+      <legend>Recent</legend>
+      <p class="muted" id="emptyHistory">Invoices you send show up here. Tap one to open it again, for example to mark it paid.</p>
+      <ul class="history" id="history"></ul>
+    </fieldset>
+
+    <details class="help">
+      <summary>How this works</summary>
+      <ul>
+        <li>Everything is saved on this phone only. Nothing is uploaded anywhere.</li>
+        <li>The number goes up by one each time you send a new invoice. You can type over it if you ever need to.</li>
+        <li>Use the same phone and browser every time, or the numbers and history won't follow you. Clearing Safari's website data erases the history.</li>
+        <li>Tip: in Safari, tap Share → Add to Home Screen to open this like an app.</li>
+      </ul>
+    </details>
+  </main>
+
+  <div class="actions">
+    <button class="btn btn-ghost" type="button" id="previewBtn">Preview</button>
+    <button class="btn btn-gold" type="button" id="sendBtn">Send</button>
+  </div>
+
+  <canvas id="canvas" hidden></canvas>
+
+  <script>
+  (function () {
+    var SERVICES = [
+      ['Jump start', 60], ['Lockout', 85], ['Tire plug', 50], ['Flat tire swap', 75],
+      ['Fuel delivery', 75], ['Battery replacement', 0], ['Trip fee', 20], ['Part', 0], ['Other', 0]
+    ];
+    var PHONE = '682-408-2739';
+    var KEY_NEXT = 'nightowl.nextNo', KEY_HIST = 'nightowl.history';
+    var $ = function (id) { return document.getElementById(id); };
+
+    function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+    function history() { return store(KEY_HIST) || []; }
+    function nextNo() { return store(KEY_NEXT) || 1001; }
+    function money(n) { return '$' + (Math.round(n * 100) / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+    function today() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+    function toast(t) { var el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { el.style.display = 'none'; }, 2200); }
+
+    // ---------- Charge lines ----------
+    $('chips').innerHTML = SERVICES.map(function (s, i) {
+      return '<button type="button" class="chip" data-i="' + i + '">+ ' + s[0] + (s[1] ? ' <b>$' + s[1] + '</b>' : '') + '</button>';
+    }).join('');
+    $('chips').addEventListener('click', function (e) {
+      var b = e.target.closest('.chip'); if (!b) return;
+      var s = SERVICES[+b.dataset.i];
+      var desc = s[0] === 'Part' ? 'Part: ' : s[0] === 'Other' ? '' : s[0];
+      var row = addLine(desc, s[1] || '');
+      // Focus what still needs typing
+      var focus = (s[0] === 'Part' || s[0] === 'Other') ? row.querySelector('.desc') : !s[1] ? row.querySelector('.amt') : null;
+      if (focus) { focus.focus(); if (s[0] === 'Part') focus.setSelectionRange(6, 6); }
+    });
+    function addLine(desc, amt) {
+      var row = document.createElement('div');
+      row.className = 'line';
+      row.innerHTML = '<input class="desc" aria-label="Description"><input class="amt" inputmode="decimal" aria-label="Amount" placeholder="0">' +
+        '<button type="button" class="x" aria-label="Remove">×</button>';
+      row.querySelector('.desc').value = desc;
+      row.querySelector('.amt').value = amt === '' ? '' : amt;
+      row.querySelector('.x').onclick = function () { row.remove(); update(); };
+      $('lines').appendChild(row);
+      update();
+      return row;
+    }
+    function lines() {
+      return Array.prototype.map.call($('lines').children, function (r) {
+        return { desc: r.querySelector('.desc').value.trim(), amt: parseFloat(r.querySelector('.amt').value.replace(/[^0-9.]/g, '')) || 0 };
+      }).filter(function (l) { return l.desc || l.amt; });
+    }
+
+    // ---------- Form state ----------
+    function read() {
+      var paid = document.querySelector('input[name=paid]:checked').value;
+      var ls = lines();
+      return {
+        no: $('no').value.trim() || String(nextNo()), date: $('date').value || today(),
+        name: $('name').value.trim(), phone: $('phone').value.trim(), vehicle: $('vehicle').value.trim(), where: $('where').value.trim(),
+        lines: ls, total: ls.reduce(function (t, l) { return t + l.amt; }, 0), paid: paid, note: $('note').value.trim()
+      };
+    }
+    function fill(d) {
+      $('no').value = d.no; $('date').value = d.date; $('name').value = d.name || ''; $('phone').value = d.phone || '';
+      $('vehicle').value = d.vehicle || ''; $('where').value = d.where || ''; $('note').value = d.note || '';
+      (document.querySelector('input[name=paid][value="' + (d.paid || '') + '"]') || $('p-no')).checked = true;
+      $('lines').innerHTML = '';
+      (d.lines || []).forEach(function (l) { addLine(l.desc, l.amt); });
+      update();
+      $('previewImg').style.display = 'none';
+    }
+    function blank() { fill({ no: String(nextNo()), date: today(), lines: [] }); window.scrollTo(0, 0); }
+    function update() {
+      var d = read();
+      $('total').textContent = money(d.total);
+      $('heading').textContent = (d.paid ? 'Receipt #' : 'Invoice #') + d.no;
+    }
+    $('form').addEventListener('input', update);
+    $('form').addEventListener('change', update);
+    $('newBtn').onclick = function () {
+      if (lines().length && !confirm('Start a new invoice? This one hasn\'t been sent.')) return;
+      blank();
+    };
+
+    // ---------- History ----------
+    function renderHistory() {
+      var h = history();
+      $('emptyHistory').style.display = h.length ? 'none' : '';
+      $('history').innerHTML = h.slice(0, 50).map(function (d, i) {
+        return '<li><button type="button" data-i="' + i + '"><span class="no">#' + d.no + '</span>' +
+          '<span class="who">' + esc(d.name || 'No name') + '<small>' + esc(fmtDate(d.date)) + (d.vehicle ? ' · ' + esc(d.vehicle) : '') + '</small></span>' +
+          '<span class="amt">' + money(d.total) + '<small class="' + (d.paid ? '' : 'unpaid') + '">' + (d.paid ? 'Paid · ' + d.paid : 'Not paid') + '</small></span></button></li>';
+      }).join('');
+    }
+    $('history').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      fill(history()[+b.dataset.i]); window.scrollTo(0, 0); toast('Opened #' + history()[+b.dataset.i].no);
+    });
+    function save(d) {
+      var h = history().filter(function (x) { return x.no !== d.no; });
+      h.unshift(d);
+      store(KEY_HIST, h.slice(0, 500));
+      var n = parseInt(d.no, 10);
+      if (n >= nextNo()) store(KEY_NEXT, n + 1);
+      renderHistory();
+    }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function fmtDate(iso) {
+      var p = iso.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]);
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    // ---------- Drawing the picture ----------
+    var font = new FontFace('Bebas', 'url(assets/fonts/BebasNeue-Regular.ttf)');
+    var fontReady = font.load().then(function (f) { document.fonts.add(f); }).catch(function () {});
+    var logo = new Image(); logo.src = 'assets/web/logo-header.webp';
+    var logoReady = new Promise(function (r) { if (logo.complete) r(); logo.onload = logo.onerror = r; });
+    var SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+    var C = { bg: '#0b1220', card: '#111a2e', line: '#22304f', ink: '#e8ecf2', soft: '#b4bdcc', gold: '#f6a821', navy: '#0b1220' };
+
+    function wrap(ctx, text, maxW) {
+      var words = text.split(/\s+/), out = [], cur = '';
+      words.forEach(function (w) {
+        var t = cur ? cur + ' ' + w : w;
+        if (ctx.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t;
+      });
+      if (cur) out.push(cur);
+      return out;
+    }
+
+    function draw(d) {
+      var W = 1080, P = 72, cv = $('canvas'), ctx = cv.getContext('2d');
+      // Measure first, then draw at the right height.
+      function layout(paint) {
+        var y = 0;
+        var g = paint ? ctx : null;
+        function bg(h) { if (g) { g.fillStyle = C.bg; g.fillRect(0, y, W, h); } }
+        // Header
+        if (g) { g.fillStyle = C.bg; g.fillRect(0, 0, W, 4000); }
+        y = 64;
+        if (g && logo.naturalWidth) g.drawImage(logo, P, y, 440, 440 * logo.naturalHeight / logo.naturalWidth);
+        if (g) {
+          g.textAlign = 'right'; g.fillStyle = C.gold; g.font = '84px Bebas';
+          g.fillText(d.paid ? 'RECEIPT' : 'INVOICE', W - P, y + 78);
+          g.fillStyle = C.ink; g.font = '40px Bebas'; g.fillText('#' + d.no + '  ·  ' + fmtDate(d.date).toUpperCase(), W - P, y + 124);
+          g.textAlign = 'left';
+        }
+        y += 190;
+        // Customer block
+        var info = [['CUSTOMER', d.name], ['PHONE', d.phone], ['VEHICLE', d.vehicle], ['LOCATION', d.where]].filter(function (r) { return r[1]; });
+        if (info.length) {
+          var col = (W - 2 * P) / 2;
+          info.forEach(function (r, i) {
+            var x = P + (i % 2) * col, yy = y + Math.floor(i / 2) * 96;
+            if (g) {
+              g.fillStyle = C.soft; g.font = '28px Bebas'; g.fillText(r[0], x, yy);
+              g.fillStyle = C.ink; g.font = '600 32px ' + SANS;
+              var t = r[1]; while (g.measureText(t).width > col - 24 && t.length > 4) t = t.slice(0, -2);
+              g.fillText(t === r[1] ? t : t + '…', x, yy + 44);
+            }
+          });
+          y += Math.ceil(info.length / 2) * 96 + 24;
+        }
+        // Lines
+        if (g) { g.fillStyle = C.line; g.fillRect(P, y, W - 2 * P, 3); }
+        y += 64;
+        ctx.font = '34px ' + SANS;
+        d.lines.forEach(function (l) {
+          var rows = wrap(ctx, l.desc || 'Item', W - 2 * P - 220);
+          if (g) {
+            g.fillStyle = C.ink; g.font = '34px ' + SANS;
+            rows.forEach(function (r, i) { g.fillText(r, P, y + i * 44); });
+            g.textAlign = 'right'; g.font = '600 34px ' + SANS; g.fillText(money(l.amt), W - P, y); g.textAlign = 'left';
+          }
+          y += rows.length * 44 + 26;
+        });
+        if (g) { g.fillStyle = C.line; g.fillRect(P, y, W - 2 * P, 3); }
+        y += 92;
+        if (g) {
+          g.fillStyle = C.ink; g.font = '56px Bebas'; g.fillText('TOTAL', P, y);
+          g.textAlign = 'right'; g.fillStyle = C.gold; g.font = '92px Bebas'; g.fillText(money(d.total), W - P, y + 4); g.textAlign = 'left';
+        }
+        y += 56;
+        // Paid stamp / due
+        var stamp = d.paid ? 'PAID  ·  ' + d.paid.toUpperCase() : 'PAYMENT DUE  ·  ZELLE OR CASH';
+        if (g) {
+          g.font = '44px Bebas';
+          var sw = g.measureText(stamp).width + 64;
+          g.fillStyle = d.paid ? C.gold : C.card;
+          roundRect(g, P, y, sw, 76, 38); g.fill();
+          if (!d.paid) { g.strokeStyle = C.gold; g.lineWidth = 3; g.stroke(); }
+          g.fillStyle = d.paid ? C.navy : C.gold; g.fillText(stamp, P + 32, y + 54);
+        }
+        y += 76;
+        // Note
+        if (d.note) {
+          y += 56;
+          ctx.font = '30px ' + SANS;
+          var nl = wrap(ctx, d.note, W - 2 * P);
+          if (g) { g.fillStyle = C.soft; g.font = '30px ' + SANS; nl.forEach(function (r, i) { g.fillText(r, P, y + i * 40); }); }
+          y += (nl.length - 1) * 40;
+        }
+        // Footer
+        y += 90;
+        if (g) {
+          g.fillStyle = C.card; g.fillRect(0, y, W, 4000);
+          g.fillStyle = C.ink; g.font = '40px Bebas'; g.fillText('THANK YOU FOR CALLING NIGHT OWL', P, y + 76);
+          g.fillStyle = C.soft; g.font = '30px ' + SANS;
+          g.fillText('Call or text ' + PHONE + '  ·  Wed–Sat, 8 PM – 4 AM', P, y + 124);
+        }
+        return y + 172;
+      }
+      cv.width = W; cv.height = 10;
+      var H = layout(false);
+      cv.width = W; cv.height = H;
+      layout(true);
+      return cv;
+    }
+    function roundRect(g, x, y, w, h, r) {
+      g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+      g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+    }
+    function render() {
+      return Promise.all([fontReady, logoReady]).then(function () {
+        var d = read();
+        return new Promise(function (res) { draw(d).toBlob(function (b) { res({ d: d, blob: b }); }, 'image/png'); });
+      });
+    }
+
+    function check(d) {
+      if (!d.lines.length) { toast('Add at least one charge'); return false; }
+      var zero = d.lines.filter(function (l) { return !l.amt; });
+      if (zero.length && !confirm('"' + (zero[0].desc || 'A line') + '" is $0. Send anyway?')) return false;
+      return true;
+    }
+
+    $('previewBtn').onclick = function () {
+      render().then(function (r) {
+        var img = $('previewImg');
+        if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
+        img.dataset.url = URL.createObjectURL(r.blob);
+        img.src = img.dataset.url; img.style.display = 'block';
+        img.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    };
+
+    $('sendBtn').onclick = function () {
+      var d0 = read();
+      if (!check(d0)) return;
+      render().then(function (r) {
+        var d = r.d, name = 'NightOwl-' + (d.paid ? 'Receipt' : 'Invoice') + '-' + d.no + '.png';
+        var file = new File([r.blob], name, { type: 'image/png' });
+        var done = function () {
+          var isNew = !history().some(function (x) { return x.no === d.no; });
+          save(d);
+          toast(isNew ? 'Saved #' + d.no : 'Updated #' + d.no);
+        };
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: 'Night Owl ' + (d.paid ? 'receipt' : 'invoice') + ' #' + d.no })
+            .then(done).catch(function (e) { if (e && e.name !== 'AbortError') toast('Couldn\'t share'); });
+        } else {
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(r.blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+          done();
+        }
+      });
+    };
+
+    renderHistory();
+    blank();
+  })();
+  </script>
+</body>
+</html>

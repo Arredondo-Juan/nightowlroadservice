@@ -4,6 +4,7 @@ A static site (plain HTML, CSS and JS, with no build step) for Night Owl Roadsid
 
 - `index.html`: the main site: services and prices, hours with a live "Open now" badge (Central Time), how it works, and a tap-to-call button on phones
 - `brand.html`: the brand kit: every logo as an SVG and PNG download, shirt and hat mockups, colors and print tips. It isn't linked from the site; go to `/brand.html` to open it.
+- `invoice.html`: private invoice/receipt maker for the owner's phone (not linked from the site, hidden from search). Numbers count up from #1001; everything is saved in that phone's browser only, and Send shares the invoice as a picture.
 - `brand-kit/`: everything for merch and marketing, grouped by use (logos, owl, social, print, mockups, fonts) with a READ-ME-FIRST.txt. Zipped as `assets/night-owl-brand-kit.zip`, which the brand kit page links to.
 - `brand-src/`: scripts that regenerate the logos
 

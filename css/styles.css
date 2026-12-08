@@ -134,6 +134,7 @@ p { margin: 0 0 1em; }
 .menu:hover .menu-item:not(:hover), .menu:focus-within .menu-item:not(:focus-within) { opacity: .45; }
 .menu-item:hover .menu-pic, .menu-item:focus-within .menu-pic { transform: scale(1.08) rotate(-6deg); }
 .pay { margin: 32px 0 0; }
+.parts-note { margin: 12px 0 0; max-width: 46em; font-size: var(--t-s); color: var(--ink-soft); }
 
 .preview { position: sticky; top: 120px; display: grid; justify-items: center; gap: 24px; margin-top: 24px; }
 .preview-moon { width: 100%; max-width: 460px; aspect-ratio: 1; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }

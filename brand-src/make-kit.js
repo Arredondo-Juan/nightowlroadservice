@@ -116,12 +116,14 @@ async function shoot(b, name, w, h, scale, css, html, pdf) {
      h3{font-size:30px;font-weight:400;color:#f6a821;letter-spacing:.06em;margin-bottom:6px}
      ul{list-style:none;padding:0}li{display:flex;justify-content:space-between;font-size:24px;padding:2px 0;border-bottom:2px solid #18233b}li b{color:#f6a821;font-weight:400}
      .r p{font-size:26px;line-height:1.15}.r h3+p{margin-bottom:16px}
-     .c{position:absolute;left:0;right:0;bottom:44px;text-align:center}.c div{display:inline-block;background:#f6a821;color:#0b1220;font-size:64px;padding:10px 46px;border-radius:999px}`,
+     .c{position:absolute;left:0;right:0;bottom:62px;text-align:center}.c div{display:inline-block;background:#f6a821;color:#0b1220;font-size:56px;padding:8px 44px;border-radius:999px}
+     .fp{position:absolute;left:40px;right:40px;bottom:24px;text-align:center;font-size:15px;letter-spacing:.04em;color:#b4bdcc}`,
     `<div class="moon"></div><img class="owl" src="${OWL}">
      <div class="hd"><h1>STUCK AFTER DARK?<br><span class="gold">NIGHT OWL'S UP.</span></h1></div>
      <div class="cols"><div><h3>FLAT PRICES</h3><ul>${SERVICES.map(s => `<li>${s[0].toUpperCase()}<b>${s[1].toUpperCase()}</b></li>`).join('')}</ul></div>
      <div class="r"><h3>HOURS</h3><p>${HOURS.toUpperCase()}</p><h3>AREA</h3><p>${TOWNS.join(', ').toUpperCase()}</p></div></div>
-     <div class="c"><div>CALL OR TEXT ${PHONE}</div></div>`, true);
+     <div class="c"><div>CALL OR TEXT ${PHONE}</div></div>
+     <div class="fp">PARTS EXTRA, ONLY WITH YOUR OK · $20 TRIP FEE ONLY IF NO SERVICE IS DONE · ZELLE OR CASH</div>`, true);
 
   // ---------- Merch mockups ----------
   const tee = '<svg viewBox="0 0 400 420"><path d="M130 20 C150 40 250 40 270 20 L360 60 L395 150 L330 175 L320 145 L320 410 L80 410 L80 145 L70 175 L5 150 L40 60 Z" fill="#0d0f14" stroke="#2a3040" stroke-width="2"/><path d="M150 26 C170 50 230 50 250 26" fill="none" stroke="#2a3040" stroke-width="3"/></svg>';
