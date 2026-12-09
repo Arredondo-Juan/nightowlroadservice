@@ -52,6 +52,14 @@ def write(name, content):
         f.write(content)
     print('wrote', name, len(content) // 1024, 'KB')
 
+def tm(text, size, x, baseline, tracking, anchor, color):
+    """Small TM mark at the top right of a wordmark."""
+    w = F.width(text, size, tracking)
+    end = x + (w / 2 if anchor == 'middle' else w)
+    t = size * 0.17
+    y = baseline - size * 0.70 + t * 0.70
+    return f'<path d="{F.path("TM", t, end + size * 0.045, y, 0.04)}" fill="{color}"/>'
+
 # ---------- 1. Icon: the owl in front of a gold moon, on midnight ----------
 def mark(bg=True):
     W = 1000
@@ -81,6 +89,7 @@ def badge(text_color=GOLD, ring=GOLD, bg=NAVY):
     body += f'<circle cx="{c}" cy="{c}" r="150" fill="{GOLD}"/>'
     ow = 430
     body += owl_at(c - ow / 2, c - owl_h(ow) / 2 + 8, ow)
+    body += f'<path d="{F.path("TM", 22, 556, 596, 0.04)}" fill="{text_color}"/>'
     return svg(W, W, body, 'Night Owl Roadside Assistance badge')
 write('badge.svg', badge())
 
@@ -90,9 +99,10 @@ def horizontal(on_dark=True):
     ow = 330; oh = owl_h(ow)
     tx = ow + 30
     w1 = max(F.width("NIGHT OWL", 150, 0.02), F.width("ROADSIDE ASSISTANCE", 52, 0.105))
-    W, H = int(tx + w1 + 16), 240
+    W, H = int(tx + max(w1, F.width("NIGHT OWL", 150, 0.02) + 48) + 16), 240
     body = f'<circle cx="{ow/2}" cy="{H/2}" r="{oh*0.42:.1f}" fill="{GOLD}"/>' + owl_at(0, (H - oh) / 2, ow)
     body += f'<path d="{F.path("NIGHT OWL", 150, tx, 150, 0.02)}" fill="{word}"/>'
+    body += tm("NIGHT OWL", 150, tx, 150, 0.02, 'start', word)
     body += f'<path d="{F.path("ROADSIDE ASSISTANCE", 52, tx + 2, 210, 0.105)}" fill="{GOLD}"/>'
     return svg(W, H, body, 'Night Owl Roadside Assistance')
 write('logo-horizontal-dark-bg.svg', horizontal(True))
@@ -105,6 +115,7 @@ def stacked(on_dark=True):
     H = int(oh + 200)
     body = f'<circle cx="{W/2}" cy="{oh/2}" r="{oh*0.4:.1f}" fill="{GOLD}"/>' + owl_at((W - ow) / 2, 0, ow)
     body += f'<path d="{F.path("NIGHT OWL", 170, W/2, oh + 130, 0.02, "middle")}" fill="{word}"/>'
+    body += tm("NIGHT OWL", 170, W/2, oh + 130, 0.02, 'middle', word)
     body += f'<path d="{F.path("ROADSIDE ASSISTANCE", 52, W/2, oh + 192, 0.12, "middle")}" fill="{GOLD}"/>'
     return svg(W, H, body, 'Night Owl Roadside Assistance')
 write('logo-stacked-dark-bg.svg', stacked(True))
@@ -117,6 +128,7 @@ def one_color(color, name, art):
     H = int(oh + 200)
     body = owl_at((W - ow) / 2, 0, ow, art=art, color=color)
     body += f'<path d="{F.path("NIGHT OWL", 170, W/2, oh + 130, 0.02, "middle")}" fill="{color}"/>'
+    body += tm("NIGHT OWL", 170, W/2, oh + 130, 0.02, 'middle', color)
     body += f'<path d="{F.path("ROADSIDE ASSISTANCE", 52, W/2, oh + 192, 0.12, "middle")}" fill="{color}"/>'
     write(name, svg(W, H, body, 'Night Owl Roadside Assistance (one color)'))
 one_color('#ffffff', 'logo-1color-white.svg', INK_LIGHT)
