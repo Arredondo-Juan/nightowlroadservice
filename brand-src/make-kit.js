@@ -67,7 +67,7 @@ async function shoot(b, name, w, h, scale, css, html, pdf) {
      li b{color:#f6a821;font-weight:400}p{font-size:23px;margin-top:12px;line-height:1.2;color:#b4bdcc}`,
     `<div class="moon"></div><img class="owl" src="${OWL}"><div class="t"><h1>FLAT<br>PRICES</h1>
      <ul>${SERVICES.map(s => s[0] === 'Battery replacement' ? ['Battery (non-European)', s[1]] : s).map(s => `<li>${s[0].toUpperCase()}<b>${s[1].toUpperCase()}</b></li>`).join('')}</ul>
-     <p>ZELLE, CASH OR CARD (+4%)<br>CALL OR TEXT <span class="gold">${PHONE}</span></p></div>`);
+     <p>ZELLE, CASH, DEBIT OR CREDIT (+3%)<br>CALL OR TEXT <span class="gold">${PHONE}</span></p></div>`);
 
   // Post: hours and area
   await shoot(b, path.join(social, 'post-hours-area-1080'), 540, 540, 2,
@@ -106,7 +106,7 @@ async function shoot(b, name, w, h, scale, css, html, pdf) {
      ul{list-style:none;padding:0;columns:2;column-gap:22px;margin-top:6px}li{display:flex;justify-content:space-between;font-size:14px;line-height:1.4}
      li b{color:#f6a821;font-weight:400}.f{position:absolute;left:30px;right:30px;bottom:26px;font-size:12.5px;line-height:1.35;color:#b4bdcc;letter-spacing:.03em}`,
     `<div class="t"><h2>${HOURS.toUpperCase()}</h2><ul>${SERVICES.map(s => `<li>${s[0].toUpperCase()}<b>${s[1].toUpperCase()}</b></li>`).join('')}</ul></div>
-     <div class="f">${TOWNS.join(' · ').toUpperCase()}<br><span class="gold">ZELLE, CASH OR CARD (4% CARD FEE)</span></div>`, true);
+     <div class="f">${TOWNS.join(' · ').toUpperCase()}<br><span class="gold">ZELLE, CASH, DEBIT OR CREDIT (3% CREDIT FEE)</span></div>`, true);
 
   // Flyer: US letter, 8.5 x 11 in (816 x 1056 px)
   await shoot(b, path.join(print, 'flyer-letter'), 816, 1056, DPI,
@@ -123,7 +123,7 @@ async function shoot(b, name, w, h, scale, css, html, pdf) {
      <div class="cols"><div><h3>FLAT PRICES</h3><ul>${SERVICES.map(s => `<li>${s[0].toUpperCase()}<b>${s[1].toUpperCase()}</b></li>`).join('')}</ul></div>
      <div class="r"><h3>HOURS</h3><p>${HOURS.toUpperCase()}</p><h3>AREA</h3><p>${TOWNS.join(', ').toUpperCase()}</p></div></div>
      <div class="c"><div>CALL OR TEXT ${PHONE}</div></div>
-     <div class="fp">PARTS EXTRA, ONLY WITH YOUR OK · $20 TRIP FEE ONLY IF NO SERVICE IS DONE<br>BATTERIES: DOMESTIC &amp; ASIAN VEHICLES ONLY · ZELLE, CASH OR CARD (4% CARD FEE)</div>`, true);
+     <div class="fp">PARTS EXTRA, ONLY WITH YOUR OK · $20 TRIP FEE ONLY IF NO SERVICE IS DONE<br>BATTERIES: DOMESTIC &amp; ASIAN VEHICLES ONLY · ZELLE, CASH, DEBIT OR CREDIT (3% CREDIT FEE)</div>`, true);
 
   // ---------- Merch mockups ----------
   const tee = '<svg viewBox="0 0 400 420"><path d="M130 20 C150 40 250 40 270 20 L360 60 L395 150 L330 175 L320 145 L320 410 L80 410 L80 145 L70 175 L5 150 L40 60 Z" fill="#0d0f14" stroke="#2a3040" stroke-width="2"/><path d="M150 26 C170 50 230 50 250 26" fill="none" stroke="#2a3040" stroke-width="3"/></svg>';
