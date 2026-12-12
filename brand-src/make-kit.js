@@ -63,11 +63,11 @@ async function shoot(b, name, w, h, scale, css, html, pdf) {
   await shoot(b, path.join(social, 'post-prices-1080'), 540, 540, 2,
     `.moon{width:300px;height:300px;right:-80px;top:-90px}.owl{width:260px;right:-12px;top:14px}
      .t{position:absolute;left:44px;top:44px;right:44px}h1{font-size:64px;font-weight:400;line-height:.9}
-     ul{list-style:none;padding:0;margin-top:56px}li{display:flex;justify-content:space-between;font-size:30px;padding:3px 0;border-bottom:2px solid #18233b}
-     li b{color:#f6a821;font-weight:400}p{font-size:26px;margin-top:16px;color:#b4bdcc}`,
+     ul{list-style:none;padding:0;margin-top:56px}li{display:flex;justify-content:space-between;font-size:27px;padding:2px 0;border-bottom:2px solid #18233b}
+     li b{color:#f6a821;font-weight:400}p{font-size:23px;margin-top:12px;line-height:1.2;color:#b4bdcc}`,
     `<div class="moon"></div><img class="owl" src="${OWL}"><div class="t"><h1>FLAT<br>PRICES</h1>
-     <ul>${SERVICES.map(s => `<li>${s[0].toUpperCase()}<b>${s[1].toUpperCase()}</b></li>`).join('')}</ul>
-     <p>ZELLE OR CASH · CALL OR TEXT <span class="gold">${PHONE}</span></p></div>`);
+     <ul>${SERVICES.map(s => s[0] === 'Battery replacement' ? ['Battery (non-European)', s[1]] : s).map(s => `<li>${s[0].toUpperCase()}<b>${s[1].toUpperCase()}</b></li>`).join('')}</ul>
+     <p>ZELLE, CASH OR CARD (+4%)<br>CALL OR TEXT <span class="gold">${PHONE}</span></p></div>`);
 
   // Post: hours and area
   await shoot(b, path.join(social, 'post-hours-area-1080'), 540, 540, 2,
@@ -106,7 +106,7 @@ async function shoot(b, name, w, h, scale, css, html, pdf) {
      ul{list-style:none;padding:0;columns:2;column-gap:22px;margin-top:6px}li{display:flex;justify-content:space-between;font-size:14px;line-height:1.4}
      li b{color:#f6a821;font-weight:400}.f{position:absolute;left:30px;right:30px;bottom:26px;font-size:12.5px;line-height:1.35;color:#b4bdcc;letter-spacing:.03em}`,
     `<div class="t"><h2>${HOURS.toUpperCase()}</h2><ul>${SERVICES.map(s => `<li>${s[0].toUpperCase()}<b>${s[1].toUpperCase()}</b></li>`).join('')}</ul></div>
-     <div class="f">${TOWNS.join(' · ').toUpperCase()}<br><span class="gold">ZELLE OR CASH</span></div>`, true);
+     <div class="f">${TOWNS.join(' · ').toUpperCase()}<br><span class="gold">ZELLE, CASH OR CARD (4% CARD FEE)</span></div>`, true);
 
   // Flyer: US letter, 8.5 x 11 in (816 x 1056 px)
   await shoot(b, path.join(print, 'flyer-letter'), 816, 1056, DPI,
@@ -116,14 +116,14 @@ async function shoot(b, name, w, h, scale, css, html, pdf) {
      h3{font-size:30px;font-weight:400;color:#f6a821;letter-spacing:.06em;margin-bottom:6px}
      ul{list-style:none;padding:0}li{display:flex;justify-content:space-between;font-size:24px;padding:2px 0;border-bottom:2px solid #18233b}li b{color:#f6a821;font-weight:400}
      .r p{font-size:26px;line-height:1.15}.r h3+p{margin-bottom:16px}
-     .c{position:absolute;left:0;right:0;bottom:62px;text-align:center}.c div{display:inline-block;background:#f6a821;color:#0b1220;font-size:56px;padding:8px 44px;border-radius:999px}
-     .fp{position:absolute;left:40px;right:40px;bottom:24px;text-align:center;font-size:15px;letter-spacing:.04em;color:#b4bdcc}`,
+     .c{position:absolute;left:0;right:0;bottom:74px;text-align:center}.c div{display:inline-block;background:#f6a821;color:#0b1220;font-size:56px;padding:8px 44px;border-radius:999px}
+     .fp{position:absolute;left:40px;right:40px;bottom:18px;text-align:center;font-size:15px;line-height:1.3;letter-spacing:.04em;color:#b4bdcc}`,
     `<div class="moon"></div><img class="owl" src="${OWL}">
      <div class="hd"><h1>STUCK AFTER DARK?<br><span class="gold">NIGHT OWL'S UP.</span></h1></div>
      <div class="cols"><div><h3>FLAT PRICES</h3><ul>${SERVICES.map(s => `<li>${s[0].toUpperCase()}<b>${s[1].toUpperCase()}</b></li>`).join('')}</ul></div>
      <div class="r"><h3>HOURS</h3><p>${HOURS.toUpperCase()}</p><h3>AREA</h3><p>${TOWNS.join(', ').toUpperCase()}</p></div></div>
      <div class="c"><div>CALL OR TEXT ${PHONE}</div></div>
-     <div class="fp">PARTS EXTRA, ONLY WITH YOUR OK · $20 TRIP FEE ONLY IF NO SERVICE IS DONE · ZELLE OR CASH</div>`, true);
+     <div class="fp">PARTS EXTRA, ONLY WITH YOUR OK · $20 TRIP FEE ONLY IF NO SERVICE IS DONE<br>BATTERIES: DOMESTIC &amp; ASIAN VEHICLES ONLY · ZELLE, CASH OR CARD (4% CARD FEE)</div>`, true);
 
   // ---------- Merch mockups ----------
   const tee = '<svg viewBox="0 0 400 420"><path d="M130 20 C150 40 250 40 270 20 L360 60 L395 150 L330 175 L320 145 L320 410 L80 410 L80 145 L70 175 L5 150 L40 60 Z" fill="#0d0f14" stroke="#2a3040" stroke-width="2"/><path d="M150 26 C170 50 230 50 250 26" fill="none" stroke="#2a3040" stroke-width="3"/></svg>';
