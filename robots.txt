@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /invoice.html
 Disallow: /brand.html
-Sitemap: https://www.nightowlroadservice.com/sitemap.xml
+Sitemap: https://nightowlroadservice.com/sitemap.xml

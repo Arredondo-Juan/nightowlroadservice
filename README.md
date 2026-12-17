@@ -19,7 +19,7 @@ A static site (plain HTML, CSS and JS, with no build step) for Night Owl Roadsid
 
 ## Publishing
 
-The site is served by GitHub Pages from `main` (`/` root) at **https://www.nightowlroadservice.com**. The `CNAME` file holds the domain; the old `github.io` address redirects there.
+The site is served by GitHub Pages from `main` (`/` root) at **https://nightowlroadservice.com**. The `CNAME` file holds the domain; the old `github.io` address redirects there.
 
 DNS is at Cloudflare. Keep all of these records **DNS only** (grey cloud), so GitHub can issue the HTTPS certificate:
 
@@ -31,7 +31,7 @@ DNS is at Cloudflare. Keep all of these records **DNS only** (grey cloud), so Gi
 | A | `@` | `185.199.111.153` |
 | CNAME | `www` | `arredondo-juan.github.io` |
 
-Then, in GitHub **Settings → Pages**, the custom domain shows `www.nightowlroadservice.com`; tick **Enforce HTTPS** once it's offered. If the domain ever changes, update `CNAME`, the URLs in the `<head>` of `index.html`, `robots.txt` and `sitemap.xml`.
+Then, in GitHub **Settings → Pages**, the custom domain is `nightowlroadservice.com` (www redirects to it); tick **Enforce HTTPS** once it's offered. If the domain ever changes, update `CNAME`, the URLs in the `<head>` of `index.html`, `robots.txt` and `sitemap.xml`.
 
 ## Regenerating logos
 
