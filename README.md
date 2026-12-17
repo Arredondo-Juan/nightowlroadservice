@@ -17,21 +17,21 @@ A static site (plain HTML, CSS and JS, with no build step) for Night Owl Roadsid
 | Phone number | Search `index.html` for `682-408-2739` **and** `16824082739` |
 | Service area | `areaServed` in the JSON-LD block in `index.html` |
 
-## Publishing on GitHub Pages
+## Publishing
 
-1. Merge this branch into `main`.
-2. On GitHub, go to **Settings → Pages**. Under **Source**, pick "Deploy from a branch", then choose `main` and `/ (root)`.
-3. After a minute or two the site goes live at `https://arredondo-juan.github.io/nightowlroadservice/`.
+The site is served by GitHub Pages from `main` (`/` root) at **https://www.nightowlroadservice.com**. The `CNAME` file holds the domain; the old `github.io` address redirects there.
 
-## Moving to a custom domain later
+DNS is at Cloudflare. Keep all of these records **DNS only** (grey cloud), so GitHub can issue the HTTPS certificate:
 
-1. Buy the domain (for example `nightowlroadside.com`).
-2. Add a file named `CNAME` at the repo root containing only the domain, e.g. `nightowlroadside.com`. You can also enter it under **Settings → Pages → Custom domain**, which creates the file for you.
-3. At the domain registrar, add these DNS records:
-   - `A` records for `@` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`
-   - a `CNAME` record for `www` pointing to `arredondo-juan.github.io`
-4. Once DNS has spread, which can take up to a day, tick **Enforce HTTPS** in **Settings → Pages**.
-5. In `index.html`, change the `og:image` URL and the JSON-LD `image` URL to the new domain.
+| Type | Name | Content |
+|---|---|---|
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `arredondo-juan.github.io` |
+
+Then, in GitHub **Settings → Pages**, the custom domain shows `www.nightowlroadservice.com`; tick **Enforce HTTPS** once it's offered. If the domain ever changes, update `CNAME`, the URLs in the `<head>` of `index.html`, `robots.txt` and `sitemap.xml`.
 
 ## Regenerating logos
 
