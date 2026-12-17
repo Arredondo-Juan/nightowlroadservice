@@ -31,7 +31,8 @@
     "areaServed": ["South Dallas, TX","South Fort Worth, TX","Arlington, TX","Grand Prairie, TX","Midlothian, TX","Burleson, TX","Alvarado, TX","Venus, TX"],
     "paymentAccepted": "Cash, Zelle, Credit Card, Debit Card",
     "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday","Thursday","Friday","Saturday"], "opens": "20:00", "closes": "04:00" }
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday","Thursday","Friday"], "opens": "20:00", "closes": "04:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "22:00", "closes": "05:00" }
     ]
   }
   </script>
@@ -124,7 +125,7 @@
           <a class="btn btn-gold btn-lg" href="tel:+16824082739">Call 682-408-2739</a>
           <a class="btn btn-ghost btn-lg" href="sms:+16824082739?&body=Hey%20Night%20Owl%2C%20I%20need%20help%20with%3A%20%0AI%27m%20at%3A%20%0AMy%20car%20is%20a%3A%20">Text instead</a>
         </div>
-        <p class="status" data-status><span class="dot" aria-hidden="true"></span><span data-status-text>Open Wednesday to Saturday nights, 8 PM to 4 AM.</span></p>
+        <p class="status" data-status><span class="dot" aria-hidden="true"></span><span data-status-text>Open Wednesday to Friday 8 PM to 4 AM, Saturday 10 PM to 5 AM.</span></p>
       </div>
     </section>
 
@@ -186,12 +187,12 @@
             </a>
             </li>
             <li class="menu-item" data-pic="pic-battery" data-price="$350–500">
-              <a class="menu-link" href="sms:+16824082739?&body=Hey%20Night%20Owl%2C%20I%20need%20a%20new%20battery.%0AI%27m%20at%3A%20%0AMy%20car%20is%20a%20%28year%2C%20make%2C%20model%29%3A%20">
+              <a class="menu-link" href="sms:+16824082739?&body=Hey%20Night%20Owl%2C%20I%27d%20like%20to%20book%20a%20battery%20replacement.%0AMy%20car%20is%20a%20%28year%2C%20make%2C%20model%29%3A%20%0ABest%20day%20and%20time%3A%20%0ALocation%3A%20">
                 <svg class="menu-pic" aria-hidden="true"><use href="#pic-battery"/></svg>
               <div class="menu-text">
                 <p class="menu-line"><span class="menu-name">Battery replacement</span><span class="menu-price">$350–$500</span></p>
-                <p>Battery won't hold a charge? We install a new one where you're parked. The price depends on your vehicle. <span class="note">Domestic and Asian vehicles only, no European makes.</span></p>
-                <span class="menu-cta">Text for this</span>
+                <p>Battery won't hold a charge? Book a time and we install a new one where you're parked. The price depends on your vehicle. <span class="note">By appointment for now. Domestic and Asian vehicles only, no European makes.</span></p>
+                <span class="menu-cta">Book by text</span>
               </div>
             </a>
             </li>
@@ -213,8 +214,8 @@
       <div class="wrap hours-grid">
         <div class="hours-now">
           <h2>Open Wednesday to Saturday nights</h2>
-          <p class="now" data-now>8 PM to 4 AM, Central time.</p>
-          <p class="now-sub" data-now-sub>Each shift runs overnight, so Saturday night goes until 4 AM Sunday.</p>
+          <p class="now" data-now>Overnight, Central time.</p>
+          <p class="now-sub" data-now-sub>Each shift runs overnight, so Saturday night goes until 5 AM Sunday.</p>
         </div>
         <table class="hours">
           <caption class="sr-only">Hours of operation, Central time</caption>
@@ -222,7 +223,7 @@
             <tr data-day="3"><th scope="row">Wednesday night</th><td>8 PM – 4 AM</td></tr>
             <tr data-day="4"><th scope="row">Thursday night</th><td>8 PM – 4 AM</td></tr>
             <tr data-day="5"><th scope="row">Friday night</th><td>8 PM – 4 AM</td></tr>
-            <tr data-day="6"><th scope="row">Saturday night</th><td>8 PM – 4 AM</td></tr>
+            <tr data-day="6"><th scope="row">Saturday night</th><td>10 PM – 5 AM</td></tr>
             <tr data-day="0" class="closed"><th scope="row">Sunday night</th><td>Closed</td></tr>
             <tr data-day="1" class="closed"><th scope="row">Monday night</th><td>Closed</td></tr>
             <tr data-day="2" class="closed"><th scope="row">Tuesday night</th><td>Closed</td></tr>
@@ -314,7 +315,7 @@
         <div class="faq" data-faq>
           <details open>
             <summary><span class="q">How much will it cost?</span></summary>
-            <p>Flat prices: jump start $60, lockout $85, tire plug $50, flat tire swap $75 and fuel delivery $75. A new battery runs $350 to $500 depending on your vehicle (domestic and Asian vehicles only, no European makes). You hear the price before we head out. Parts like lug nuts are extra, and we get your OK before using any.</p>
+            <p>Flat prices: jump start $60, lockout $85, tire plug $50, flat tire swap $75 and fuel delivery $75. A new battery runs $350 to $500 depending on your vehicle. Batteries are by appointment for now, so text us to book a time (domestic and Asian vehicles only, no European makes). You hear the price before we head out. Parts like lug nuts are extra, and we get your OK before using any.</p>
           </details>
           <details>
             <summary><span class="q">What if I change my mind?</span></summary>
@@ -346,7 +347,7 @@
         <div class="coupon">
           <div class="coupon-left">
             <h2>Broke down tonight?</h2>
-            <p>Don't wait for morning. Wednesday to Saturday, 8 PM to 4 AM.</p>
+            <p>Don't wait for morning. Wednesday to Friday 8 PM to 4 AM, Saturday 10 PM to 5 AM.</p>
           </div>
           <div class="coupon-right">
             <a class="coupon-number" href="tel:+16824082739">682-408-2739</a>
@@ -368,7 +369,7 @@
       </div>
       <div class="footer-row">
         <p><a href="tel:+16824082739">682-408-2739</a>, call or text</p>
-        <p>Wednesday to Saturday nights, 8 PM to 4 AM</p>
+        <p>Wed–Fri 8 PM to 4 AM, Sat 10 PM to 5 AM</p>
         <p>Cash, Zelle and cards</p>
         <p>© <span data-year>2026</span> Night Owl Roadside Assistance</p>
       </div>

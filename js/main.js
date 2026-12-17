@@ -2,14 +2,13 @@
 (function () {
   // Business hours, Central Time. Each entry: [dayOfWeek (0 = Sunday), startHour, endHour].
   // Hours that run past midnight are split into two entries.
-  //   Wed–Sat nights: 8 PM – 4 AM (the next morning). Closed Sun–Tue nights.
+  //   Wed–Fri nights: 8 PM – 4 AM. Saturday night: 10 PM – 5 AM. Closed Sun–Tue nights.
   var HOURS = [
     [3, 20, 24], [4, 0, 4],
     [4, 20, 24], [5, 0, 4],
     [5, 20, 24], [6, 0, 4],
-    [6, 20, 24], [0, 0, 4]
+    [6, 22, 24], [0, 0, 5]
   ];
-  var CLOSE_HOUR = 4; // when an overnight shift ends
   var TZ = 'America/Chicago';
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -29,6 +28,12 @@
     return h < 12 ? h + ' AM' : (h - 12) + ' PM';
   }
 
+  // The hour an overnight shift ends on the morning of `day`, or 0 if no shift runs into that morning.
+  function morningEnd(day) {
+    for (var i = 0; i < HOURS.length; i++) if (HOURS[i][0] === day && HOURS[i][1] === 0) return HOURS[i][2];
+    return 0;
+  }
+
   function status() {
     var now = centralNow();
     var weekMins = now.day * 1440 + now.mins;
@@ -40,7 +45,7 @@
       if (weekMins >= s && weekMins < e) {
         // Closing time: follow into a continuing window (e.g. 9 PM → midnight → 5 AM).
         var close = HOURS[i][2];
-        if (close === 24) close = CLOSE_HOUR;
+        if (close === 24) close = morningEnd((HOURS[i][0] + 1) % 7) || 0;
         return { open: true, text: 'Open now, until ' + fmtHour(close) + ' Central', now: 'Open right now, until ' + fmtHour(close) + '.' };
       }
       var until = (s - weekMins + 7 * 1440) % (7 * 1440);
@@ -62,7 +67,7 @@
     if (now) now.textContent = s.now;
     // Rows are "nights": before closing time, it's still the previous night's shift.
     var c = centralNow();
-    var today = c.mins < CLOSE_HOUR * 60 ? (c.day + 6) % 7 : c.day;
+    var today = c.mins < (morningEnd(c.day) || 4) * 60 ? (c.day + 6) % 7 : c.day;
     document.querySelectorAll('.hours tr').forEach(function (tr) {
       tr.classList.toggle('today', +tr.getAttribute('data-day') === today);
     });

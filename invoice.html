@@ -367,9 +367,10 @@
           g.fillStyle = C.card; g.fillRect(0, y, W, 4000);
           g.fillStyle = C.ink; g.font = '40px Bebas'; g.fillText('THANK YOU FOR CALLING NIGHT OWL', P, y + 76);
           g.fillStyle = C.soft; g.font = '30px ' + SANS;
-          g.fillText('Call or text ' + PHONE + '  ·  Wed–Sat, 8 PM – 4 AM', P, y + 124);
+          g.fillText('Call or text ' + PHONE, P, y + 124);
+          g.fillText('Wed–Fri 8 PM–4 AM  ·  Sat 10 PM–5 AM', P, y + 166);
         }
-        return y + 172;
+        return y + 214;
       }
       cv.width = W; cv.height = 10;
       var H = layout(false);

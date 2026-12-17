@@ -15,9 +15,9 @@ const FONT = b64(path.join(root, 'assets/fonts/BebasNeue-Regular.ttf'), 'font/tt
 const OWL = png('owl', 'owl-traced');
 
 const PHONE = '682-408-2739';
-const SERVICES = [['Jump start', '$60'], ['Lockout', '$85'], ['Tire plug', '$50'], ['Flat tire swap', '$75'], ['Fuel delivery', '$75'], ['Battery replacement', 'Call']];
+const SERVICES = [['Jump start', '$60'], ['Lockout', '$85'], ['Tire plug', '$50'], ['Flat tire swap', '$75'], ['Fuel delivery', '$75'], ['Battery replacement', 'By appt']];
 const TOWNS = ['South Dallas', 'South Fort Worth', 'Arlington', 'Grand Prairie', 'Midlothian', 'Burleson', 'Alvarado', 'Venus'];
-const HOURS = 'Wed–Sat · 8 PM – 4 AM';
+const HOURS = 'Wed–Fri 8 PM–4 AM · Sat 10 PM–5 AM';
 
 const BASE = `@font-face{font-family:B;src:url(${FONT})}*{box-sizing:border-box;margin:0}
 body{background:#0b1220;color:#e8ecf2;font-family:B;overflow:hidden;position:relative}
@@ -73,10 +73,10 @@ async function shoot(b, name, w, h, scale, css, html, pdf) {
   await shoot(b, path.join(social, 'post-hours-area-1080'), 540, 540, 2,
     `.moon{width:170px;height:170px;right:45px;top:25px}.owl{width:200px;right:30px;top:40px}
      .t{position:absolute;left:44px;top:44px;right:44px}h1{font-size:64px;font-weight:400;line-height:.9}
-     .h{font-size:44px;margin:30px 0 0}.towns{columns:2;column-gap:18px;font-size:28px;margin-top:30px;line-height:1.3}
+     .h{font-size:38px;line-height:1.05;margin:26px 0 0}.towns{columns:2;column-gap:18px;font-size:28px;margin-top:30px;line-height:1.3}
      p{font-size:26px;margin-top:18px}`,
     `<div class="moon"></div><img class="owl" src="${OWL}"><div class="t"><h1>WHEN &amp;<br>WHERE</h1>
-     <div class="h gold">${HOURS.toUpperCase()}</div><div class="towns">${TOWNS.map(t => t.toUpperCase()).join('<br>')}</div>
+     <div class="h gold">${HOURS.toUpperCase().replace(" · ", "<br>")}</div><div class="towns">${TOWNS.map(t => t.toUpperCase()).join('<br>')}</div>
      <p>CALL OR TEXT <span class="gold">${PHONE}</span></p></div>`);
 
   // Story (vertical)
@@ -115,13 +115,13 @@ async function shoot(b, name, w, h, scale, css, html, pdf) {
      .cols{position:absolute;top:632px;left:72px;right:72px;display:grid;grid-template-columns:1.15fr 1fr;gap:54px}
      h3{font-size:30px;font-weight:400;color:#f6a821;letter-spacing:.06em;margin-bottom:6px}
      ul{list-style:none;padding:0}li{display:flex;justify-content:space-between;font-size:24px;padding:2px 0;border-bottom:2px solid #18233b}li b{color:#f6a821;font-weight:400}
-     .r p{font-size:26px;line-height:1.15}.r h3+p{margin-bottom:16px}
+     .r p{font-size:23px;line-height:1.15}.r h3+p{margin-bottom:16px}
      .c{position:absolute;left:0;right:0;bottom:74px;text-align:center}.c div{display:inline-block;background:#f6a821;color:#0b1220;font-size:56px;padding:8px 44px;border-radius:999px}
      .fp{position:absolute;left:40px;right:40px;bottom:18px;text-align:center;font-size:15px;line-height:1.3;letter-spacing:.04em;color:#b4bdcc}`,
     `<div class="moon"></div><img class="owl" src="${OWL}">
      <div class="hd"><h1>STUCK AFTER DARK?<br><span class="gold">NIGHT OWL'S UP.</span></h1></div>
      <div class="cols"><div><h3>FLAT PRICES</h3><ul>${SERVICES.map(s => `<li>${s[0].toUpperCase()}<b>${s[1].toUpperCase()}</b></li>`).join('')}</ul></div>
-     <div class="r"><h3>HOURS</h3><p>${HOURS.toUpperCase()}</p><h3>AREA</h3><p>${TOWNS.join(', ').toUpperCase()}</p></div></div>
+     <div class="r"><h3>HOURS</h3><p>${HOURS.toUpperCase().replace(" · ", "<br>")}</p><h3>AREA</h3><p>${TOWNS.join(', ').toUpperCase()}</p></div></div>
      <div class="c"><div>CALL OR TEXT ${PHONE}</div></div>
      <div class="fp">PARTS EXTRA, ONLY WITH YOUR OK · $20 TRIP FEE ONLY IF NO SERVICE IS DONE<br>BATTERIES: DOMESTIC &amp; ASIAN VEHICLES ONLY · ZELLE, CASH, DEBIT OR CREDIT (3% CREDIT FEE)</div>`, true);
 
